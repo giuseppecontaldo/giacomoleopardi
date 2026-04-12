@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Giacomo Leopardi — Lezione interattiva</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Source+Serif+4:ital,wght@0,300;0,400;1,300&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #f5f0e8;
+    --ink: #1a1208;
+    --sepia: #8B6914;
+    --sepia-light: #c9a84c;
+    --rust: #7a3b1e;
+    --sage: #4a6741;
+    --paper: #faf6ee;
+    --border: rgba(139,105,20,0.25);
+  }
+
+  body { font-family: 'Source Serif 4', serif; background: var(--paper); color: var(--ink); }
+
+  .nav {
+    display: flex; gap: 0; border-bottom: 1px solid var(--border);
+    background: var(--paper); position: sticky; top: 0; z-index: 100;
+    overflow-x: auto; scrollbar-width: none;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+
+  .nav-btn {
+    padding: 12px 16px; border: none; background: transparent;
+    font-family: 'Source Serif 4', serif; font-size: 13px; color: #888;
+    cursor: pointer; white-space: nowrap; border-bottom: 2px solid transparent;
+    transition: all 0.2s; letter-spacing: 0.3px;
+  }
+  .nav-btn:hover { color: var(--sepia); }
+  .nav-btn.active { color: var(--sepia); border-bottom-color: var(--sepia); font-weight: 400; }
+
+  .module { display: none; padding: 0 0 3rem; }
+  .module.active { display: block; }
+
+  .hero {
+    background: linear-gradient(135deg, #2c1810 0%, #4a2c1a 50%, #2c1810 100%);
+    padding: 3rem 2rem 2.5rem; text-align: center; position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 30% 50%, rgba(201,168,76,0.1) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 50%, rgba(201,168,76,0.08) 0%, transparent 60%);
+  }
+  .hero-label {
+    font-family: 'Source Serif 4', serif; font-size: 11px; letter-spacing: 3px;
+    color: rgba(201,168,76,0.7); text-transform: uppercase; margin-bottom: 1rem;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif; font-size: clamp(2.2rem, 5vw, 3.5rem);
+    font-weight: 400; color: #f0e4c4; line-height: 1.15; margin-bottom: 0.5rem;
+  }
+  .hero-dates { font-size: 14px; color: rgba(201,168,76,0.8); letter-spacing: 1px; margin-bottom: 1.5rem; }
+  .hero-tagline {
+    font-size: 15px; color: rgba(240,228,196,0.7); font-style: italic; max-width: 500px; margin: 0 auto;
+    font-family: 'Playfair Display', serif;
+  }
+
+  .content { padding: 1.5rem 1.25rem; max-width: 800px; margin: 0 auto; }
+
+  .section-title {
+    font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 400;
+    color: var(--rust); margin: 2rem 0 1rem; padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .card {
+    background: white; border: 0.5px solid var(--border); border-radius: 10px;
+    padding: 1.25rem; margin-bottom: 1rem;
+  }
+  .card-title {
+    font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 500;
+    color: var(--sepia); margin-bottom: 0.5rem;
+  }
+  .card p { font-size: 14.5px; line-height: 1.75; color: #3a2a10; }
+
+  .curiosity {
+    background: #fef9ed; border-left: 3px solid var(--sepia-light);
+    border-radius: 0 8px 8px 0; padding: 1rem 1.25rem; margin: 1rem 0;
+  }
+  .curiosity-label {
+    font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--sepia); font-weight: 500; margin-bottom: 0.4rem;
+  }
+  .curiosity p { font-size: 14px; line-height: 1.7; color: #4a3415; font-style: italic; }
+
+  .timeline { position: relative; padding-left: 1.5rem; }
+  .timeline::before {
+    content: ''; position: absolute; left: 6px; top: 8px; bottom: 8px;
+    width: 1px; background: var(--border);
+  }
+  .tl-item { position: relative; margin-bottom: 1.25rem; }
+  .tl-dot {
+    position: absolute; left: -1.5rem; top: 4px; width: 13px; height: 13px;
+    border-radius: 50%; background: var(--sepia-light); border: 2px solid white;
+    box-shadow: 0 0 0 1px var(--sepia-light);
+  }
+  .tl-year { font-size: 11px; color: var(--sepia); letter-spacing: 1px; font-weight: 500; margin-bottom: 2px; }
+  .tl-text { font-size: 14px; line-height: 1.65; color: #3a2a10; }
+
+  .quote-block {
+    border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem;
+    margin: 1.25rem 0; background: #faf7f0; position: relative;
+  }
+  .quote-mark {
+    font-family: 'Playfair Display', serif; font-size: 4rem; color: var(--sepia-light);
+    line-height: 0.5; display: block; margin-bottom: 0.75rem; opacity: 0.6;
+  }
+  .quote-text {
+    font-family: 'Playfair Display', serif; font-size: 1rem; font-style: italic;
+    line-height: 1.8; color: var(--ink); margin-bottom: 0.75rem;
+  }
+  .quote-source { font-size: 12px; color: var(--sepia); letter-spacing: 0.5px; }
+
+  .opera-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.75rem; margin: 1rem 0; }
+  .opera-card {
+    border: 0.5px solid var(--border); border-radius: 8px; padding: 1rem;
+    background: white; cursor: pointer; transition: all 0.2s;
+  }
+  .opera-card:hover { border-color: var(--sepia); transform: translateY(-1px); }
+  .opera-card.expanded { border-color: var(--sepia); background: #fffdf6; }
+  .opera-year { font-size: 11px; color: var(--sepia); letter-spacing: 1px; margin-bottom: 4px; }
+  .opera-name { font-family: 'Playfair Display', serif; font-size: 0.95rem; font-weight: 400; color: var(--rust); margin-bottom: 4px; }
+  .opera-type { font-size: 11px; color: #888; margin-bottom: 0; }
+  .opera-detail { font-size: 13.5px; line-height: 1.7; color: #3a2a10; margin-top: 0.75rem; padding-top: 0.75rem; border-top: 0.5px solid var(--border); display: none; }
+  .opera-card.expanded .opera-detail { display: block; }
+
+  .concetti-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin: 1rem 0; }
+  .concetto { border: 0.5px solid var(--border); border-radius: 8px; padding: 1rem; background: white; }
+  .concetto-tag {
+    display: inline-block; background: #fef3d4; color: var(--rust);
+    font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 3px 8px; border-radius: 4px; margin-bottom: 0.5rem;
+  }
+  .concetto h4 { font-family: 'Playfair Display', serif; font-size: 0.9rem; color: var(--sepia); margin-bottom: 4px; }
+  .concetto p { font-size: 13px; line-height: 1.65; color: #4a3415; }
+
+  .poesia-block {
+    background: #faf7f0; border: 1px solid var(--border); border-radius: 8px;
+    padding: 1.5rem; margin: 1rem 0;
+  }
+  .poesia-title { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--rust); margin-bottom: 0.75rem; font-style: italic; }
+  .poesia-versi { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.95rem; line-height: 2; color: var(--ink); white-space: pre-line; }
+  .poesia-commento { font-size: 13px; line-height: 1.7; color: #5a4020; margin-top: 1rem; padding-top: 0.75rem; border-top: 0.5px solid var(--border); }
+
+  .recanati-box {
+    background: white; border: 0.5px solid var(--border); border-radius: 10px; overflow: hidden; margin: 1rem 0;
+  }
+  .recanati-header {
+    background: linear-gradient(135deg, #2c1810, #4a2c1a); padding: 1rem 1.25rem;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .recanati-icon { font-size: 24px; }
+  .recanati-htitle { font-family: 'Playfair Display', serif; font-size: 1rem; color: #f0e4c4; }
+  .recanati-subtitle { font-size: 12px; color: rgba(201,168,76,0.8); }
+  .recanati-body { padding: 1.25rem; }
+  .recanati-body p { font-size: 14px; line-height: 1.75; color: #3a2a10; margin-bottom: 0.75rem; }
+  .recanati-body p:last-child { margin-bottom: 0; }
+  .info-row { display: flex; gap: 8px; margin-top: 0.75rem; flex-wrap: wrap; }
+  .info-chip { background: #fef3d4; color: var(--rust); font-size: 12px; padding: 4px 10px; border-radius: 20px; }
+
+  .table-wrapper { overflow-x: auto; margin: 1rem 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th { background: #2c1810; color: #f0e4c4; padding: 10px 12px; text-align: left; font-weight: 400; font-family: 'Playfair Display', serif; }
+  td { padding: 9px 12px; border-bottom: 0.5px solid var(--border); color: #3a2a10; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #fef9ed; }
+
+  .fase-tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; }
+  .fase-1 { background: #e8f0fe; color: #1a4a9a; }
+  .fase-2 { background: #fef3d4; color: #7a3b1e; }
+  .fase-3 { background: #f0faf0; color: #2d4a29; }
+
+  /* ---- LOGIN ---- */
+  .login-wrap {
+    max-width: 480px; margin: 2rem auto; padding: 2rem 1.5rem;
+    background: white; border: 0.5px solid var(--border); border-radius: 12px;
+  }
+  .login-wrap h2 { font-family:'Playfair Display',serif; font-size:1.4rem; color:var(--rust); margin-bottom:0.5rem; }
+  .login-wrap p.sub { font-size:13px; color:#888; margin-bottom:1.5rem; line-height:1.6; }
+  .form-row { margin-bottom: 1rem; }
+  .form-row label { display:block; font-size:12px; color:var(--sepia); letter-spacing:.5px; margin-bottom:4px; }
+  .form-row input {
+    width:100%; padding:9px 12px; border:0.5px solid var(--border); border-radius:6px;
+    font-family:'Source Serif 4',serif; font-size:14px; color:var(--ink);
+    background:#fafaf8; outline:none; transition: border-color .15s;
+  }
+  .form-row input:focus { border-color:var(--sepia); }
+  .form-row .err { font-size:12px; color:#c0522a; margin-top:4px; display:none; }
+  .login-btn {
+    width:100%; padding:11px; background:var(--sepia); color:white;
+    border:none; border-radius:6px; cursor:pointer;
+    font-family:'Source Serif 4',serif; font-size:14px; transition:opacity .15s; margin-top:.5rem;
+  }
+  .login-btn:hover { opacity:.85; }
+  .login-note { font-size:12px; color:#aaa; text-align:center; margin-top:1rem; line-height:1.5; }
+
+  /* ---- QUIZ ENGINE ---- */
+  .quiz-engine { max-width:700px; margin:0 auto; padding:1rem 1.25rem 3rem; }
+  .quiz-progress-bar { height:4px; background:#e8d9b0; border-radius:2px; margin-bottom:1.5rem; }
+  .quiz-progress-fill { height:4px; background:var(--sepia-light); border-radius:2px; transition:width .3s; }
+  .quiz-meta { display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; font-size:12px; color:#888; }
+  .quiz-timer {
+    font-family:'Playfair Display',serif; font-size:1.6rem; font-weight:500;
+    color:var(--rust); min-width:40px; text-align:center;
+  }
+  .quiz-timer.urgent { color:#c0522a; animation: pulse 1s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.5} }
+
+  .q-card {
+    background:white; border:0.5px solid var(--border); border-radius:10px;
+    padding:1.5rem; margin-bottom:1rem;
+  }
+  .q-num { font-size:11px; color:var(--sepia); letter-spacing:1px; margin-bottom:.5rem; }
+  .q-text { font-size:15px; line-height:1.7; color:var(--ink); margin-bottom:1.25rem; font-weight:500; }
+  .q-opts { display:flex; flex-direction:column; gap:8px; }
+  .q-opt {
+    padding:10px 14px; border:0.5px solid var(--border); border-radius:6px;
+    cursor:pointer; font-size:13.5px; color:#3a2a10; transition:all .15s;
+    background:#fafaf8; text-align:left; font-family:'Source Serif 4',serif;
+  }
+  .q-opt:hover:not(.disabled) { border-color:var(--sepia); background:#fef9ed; }
+  .q-opt.correct { background:#f0faf0; border-color:#4a6741; color:#2d4a29; }
+  .q-opt.wrong { background:#fdf0ed; border-color:#c0522a; color:#7a2a10; }
+  .q-opt.disabled { cursor:default; }
+  .q-skip {
+    margin-top:.75rem; padding:6px 14px; background:transparent;
+    border:0.5px solid var(--border); border-radius:5px;
+    font-family:'Source Serif 4',serif; font-size:12px; color:#888; cursor:pointer;
+    transition:all .15s;
+  }
+  .q-skip:hover { border-color:var(--sepia); color:var(--sepia); }
+  .q-skip:disabled { opacity:.4; cursor:default; }
+
+  /* ---- RESULTS ---- */
+  .result-wrap { max-width:640px; margin:0 auto; padding:1.5rem 1.25rem 3rem; }
+  .result-score-box {
+    text-align:center; padding:2rem; background:white;
+    border:0.5px solid var(--border); border-radius:12px; margin-bottom:1.5rem;
+  }
+  .result-score-num { font-family:'Playfair Display',serif; font-size:3rem; color:var(--rust); }
+  .result-score-label { font-size:13px; color:#888; margin-top:.5rem; }
+  .result-voto { font-family:'Playfair Display',serif; font-size:1.4rem; color:var(--sepia); margin-top:.75rem; }
+  .result-meta { font-size:13px; color:#aaa; margin-top:.25rem; }
+
+  .result-item { background:white; border:0.5px solid var(--border); border-radius:8px; padding:1rem 1.25rem; margin-bottom:.75rem; }
+  .result-item-q { font-size:14px; font-weight:500; color:var(--ink); margin-bottom:.5rem; }
+  .result-status { font-size:11px; letter-spacing:1px; text-transform:uppercase; font-weight:500; margin-bottom:.4rem; }
+  .result-status.ok { color:#4a6741; }
+  .result-status.ko { color:#c0522a; }
+  .result-status.skip { color:#888; }
+  .result-exp { font-size:13px; line-height:1.6; color:#5a4020; font-style:italic; margin-top:.4rem; }
+
+  .dl-btn {
+    display:inline-block; margin-top:1rem; padding:10px 22px;
+    background:var(--sepia); color:white; border:none; border-radius:6px;
+    cursor:pointer; font-family:'Source Serif 4',serif; font-size:14px; transition:opacity .15s;
+  }
+  .dl-btn:hover { opacity:.85; }
+
+  .locked-msg {
+    max-width:480px; margin:3rem auto; text-align:center; padding:2rem;
+    background:white; border:0.5px solid var(--border); border-radius:12px;
+  }
+  .locked-msg h3 { font-family:'Playfair Display',serif; color:var(--rust); margin-bottom:.75rem; }
+  .locked-msg p { font-size:14px; color:#888; line-height:1.7; }
+
+  @media (max-width: 480px) {
+    .concetti-grid { grid-template-columns: 1fr; }
+    .opera-grid { grid-template-columns: 1fr; }
+    .hero { padding: 2rem 1.25rem 1.75rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav" id="mainNav">
+  <button class="nav-btn active" onclick="showModule('vita')">Vita</button>
+  <button class="nav-btn" onclick="showModule('pensiero')">Pensiero</button>
+  <button class="nav-btn" onclick="showModule('opere')">Opere</button>
+  <button class="nav-btn" onclick="showModule('canti')">I Canti</button>
+  <button class="nav-btn" onclick="showModule('recanati')">Recanati</button>
+  <button class="nav-btn" onclick="showModule('quiz')">Verifica</button>
+</nav>
+
+<!-- ===== MODULO I: VITA ===== -->
+<div id="vita" class="module active">
+  <div class="hero">
+    <p class="hero-label">Modulo I — Vita e Formazione</p>
+    <h1 class="hero-title">Giacomo Leopardi</h1>
+    <p class="hero-dates">Recanati, 29 giugno 1798 — Napoli, 14 giugno 1837</p>
+    <p class="hero-tagline">«Chiedo perdono a quanti leggeranno questo di dargli tanto dolore»</p>
+  </div>
+  <div class="content">
+
+    <h2 class="section-title">La famiglia e il contesto storico</h2>
+    <div class="card">
+      <p class="card-title">Una famiglia nobile e contradittoria</p>
+      <p>Giacomo nasce a Recanati, piccolo borgo marchigiano di circa 8.000 abitanti, da una famiglia della nobiltà provinciale in declino economico. Il padre, il conte <strong>Monaldo Leopardi</strong> (1776–1847), è un uomo di vasta cultura ma di idee politicamente reazionarie: antinapoleonico, ultracattolico, convinto che la Rivoluzione Francese sia stata la causa di tutti i mali moderni. La madre, <strong>Adelaide Antici</strong> (1778–1857), proviene da una famiglia aristocratica marchigiana di tradizione austera. Donna di grande volontà, governa la famiglia con mano ferma — troppo ferma. Considera l'espressione del dolore una debolezza inaccettabile, proibisce ai figli qualsiasi lusso superfluo, e vede nelle malattie dei figli quasi un meritato castigo divino. Tra questi due poli — la biblioteca del padre e la freddezza della madre — si forma il carattere di Giacomo.</p>
+    </div>
+    <div class="card">
+      <p class="card-title">Recanati e il suo tempo</p>
+      <p>Recanati si trova nelle Marche, allora Stato Pontificio. La città è culturalmente provinciale ma non isolata: ha una tradizione musicale (vi nacque il tenore Beniamino Gigli secoli dopo) e una piccola nobiltà colta. Leopardi cresce negli anni della Restaurazione post-napoleonica (1815), quando l'Europa cerca di tornare all'Ancien Régime. È il momento in cui il Romanticismo avanza e scontro con il Classicismo infiamma le riviste letterarie. Leopardi osserva tutto da lontano, attraverso i libri, e sviluppa una posizione originalissima: è classicista nella forma, modernissimo nei contenuti.</p>
+    </div>
+
+    <div class="curiosity">
+      <p class="curiosity-label">curiosità — i libri a carrettate</p>
+      <p>Monaldo Leopardi non entrava in libreria a scegliere un libro alla volta: ordinava interi lotti di volumi, e i carri li portavano a palazzo come fossero sacchi di grano. Il motivo era preciso: Monaldo aveva deciso di costruire la biblioteca più completa possibile per istruire i figli senza mandarli in alcun collegio. Diffidava profondamente delle scuole — soprattutto di quelle gestite dai gesuiti riformati, che considerava troppo "moderne". Alla fine la biblioteca raggiunse oltre 20.000 volumi, una delle più grandi biblioteche private dell'Italia centrale. Paradossalmente, questo progetto conservatore produsse uno dei pensatori più radicalmente anticonservatori della storia italiana.</p>
+    </div>
+
+    <h2 class="section-title">L'educazione domestica: come si studiava in casa Leopardi</h2>
+    <div class="card">
+      <p class="card-title">Niente scuola — per scelta del padre</p>
+      <p>Giacomo, Carlo e Paolina Leopardi non frequentano alcuna scuola esterna. Monaldo, diffidente verso le istituzioni educative del tempo (i collegi ecclesiastici e le scuole comunali), organizza un sistema di istruzione domestica. Fino ai dieci anni circa, i figli sono seguiti da due preti precettori: <strong>don Vincenzo Diotallevi</strong>, che insegna latino di base, grammatica italiana e retorica, e <strong>don Sebastiano Sanchini</strong>, che si occupa di catechismo, storia sacra e aritmetica. Nessuno dei due è un grande intellettuale. Giacomo li esaurisce in brevissimo tempo.</p>
+    </div>
+    <div class="card">
+      <p class="card-title">L'autodidatta che superò i maestri</p>
+      <p>Intorno ai dieci-undici anni, Giacomo non ha più nulla da imparare dai precettori. Con il tacito consenso del padre, entra liberamente nella biblioteca e comincia a studiare da solo. La biblioteca diventa la sua vera scuola. Impara il greco da solo con i dizionari e le grammatiche disponibili. Studia l'ebraico partendo dai testi biblici. Si cimenta con l'arabo e il siriaco. Legge i classici latini in originale e li traduce. Si confronta con la filologia tedesca, allora la più avanzata in Europa, attraverso le edizioni critiche disponibili. Don Diotallevi, che pure lo seguirà affettuosamente per anni, ammette di non capire più cosa stia studiando il giovane Giacomo.</p>
+    </div>
+
+    <div class="curiosity">
+      <p class="curiosity-label">curiosità — quanti libri lesse davvero?</p>
+      <p>Gli studiosi stimano che Leopardi abbia letto e studiato attivamente tra 2.000 e 3.000 volumi della biblioteca paterna nel corso degli anni. Non li "sfogliava": li leggeva, li annotava, li confrontava tra loro. I margini di molti volumi conservati a Casa Leopardi riportano ancora le sue annotazioni in greco, latino o italiano. A 15 anni aveva già scritto una grammatica comparata delle lingue semitiche (Saggio sopra gli errori popolari degli antichi) e una storia dell'astronomia. A 16 anni traduceva dall'arabo. A 17 aveva prodotto più pagine di molti professori universitari dell'epoca. Il padre Monaldo — non esattamente un uomo emotivo — scrisse nel suo diario: «Mi fa paura».</p>
+    </div>
+
+    <div class="curiosity">
+      <p class="curiosity-label">curiosità — i libri proibiti e la dispensa del vescovo</p>
+      <p>Tra i 20.000 volumi della biblioteca di Monaldo ce n'erano alcuni messi all'Indice dei Libri Proibiti dalla Chiesa Cattolica — l'elenco ufficiale delle opere che i cattolici non potevano leggere senza autorizzazione. Vi figuravano opere di Voltaire, Rousseau, Locke, e altri pensatori illuministi che la Chiesa considerava pericolosi per la fede. Monaldo li aveva acquistati per completezza intellettuale, ma tecnicamente non poteva farli leggere ai figli. Giacomo però li voleva leggere. La soluzione fu sorprendente: invece di chiedere al padre (che avrebbe probabilmente detto no), scrisse direttamente al vescovo di Recanati, presentandosi con il suo nome e cognome, elencando i suoi studi, e chiedendo formalmente una dispensa ecclesiastica per accedere ai libri proibiti. Il vescovo, colpito dalla maturità e dalla serietà della domanda, gliela concesse per iscritto. Giacomo aveva circa 16 anni. Quando Monaldo lo venne a sapere, rimase letteralmente a bocca aperta: il figlio aveva risolto il problema in modo del tutto autonomo, per via ufficiale, senza nemmeno consultarlo.</p>
+    </div>
+
+    <h2 class="section-title">I sette anni di studio: grandezza e rovine</h2>
+    <div class="card">
+      <p>Leopardi stesso definì il periodo 1809–1816 come i «sette anni di studio matto e disperatissimo». Nelle sue stesse parole, in una lettera del 1820 a Pietro Giordani: <em>«Per sette anni continui mi sono consumato in questo studio. Non vi era sera che non mi coricassi con la testa in fiamme, gli occhi spelati, senza poter chiudere le palpebre per il correre del sangue alla testa»</em>. Le conseguenze sulla salute furono devastanti: grave cifosi (curva della colonna vertebrale), miopia progressiva che a tratti lo portò quasi alla cecità, nevrastenia cronica, problemi digestivi permanenti. I medici dell'epoca diagnosticarono uno «studio eccessivo» come causa di tutto. Leopardi stesso scrisse con una lucidità feroce: «Ho sacrificato la salute al sapere, e il corpo all'anima». Non se ne pentì mai.</p>
+    </div>
+
+    <h2 class="section-title">Cronologia della vita</h2>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-dot"></div>
+        <p class="tl-year">1798</p>
+        <p class="tl-text">Nasce a Recanati il 29 giugno. È il primogenito di sette figli, di cui tre sopravvivono all'infanzia: Giacomo, Carlo e Paolina.</p>
+      </div>
+      <div class="tl-item"><div class="tl-dot"></div>
+        <p class="tl-year">1803–1809</p>
+        <p class="tl-text">Istruzione con i preti precettori Diotallevi e Sanchini. A 9 anni compone già versi latini e componimenti retorici che stupiscono gli adulti.</p>
+      </div>
+      <div class="tl-item"><div class="tl-dot"></div>
+        <p class="tl-year">1809–1816</p>
+        <p class="tl-text">I "sette anni di studio matto e disperatissimo" nella biblioteca paterna. Impara greco, ebraico, arabo, studia filologia classica, scrive tragedie, commenti, traduzioni. Si rovina la salute in modo permanente.</p>
+      </div>
+      <div class="tl-item"><div class="tl-dot"></div>
+        <p class="tl-year">1817</p>
+        <p class="tl-text">Inizia il carteggio con Pietro Giordani, il primo adulto intellettualmente suo pari. Comincia lo Zibaldone. Conosce Gertrude Cassi Lazzari, prima ispiratrice poetica.</p>
+      </div>
+      <div class="tl-item"><div class="tl-dot"></div>
+        <p class="tl-year">1818</p>
+        <p class="tl-text">Muore di tisi Teresa Fattorini, figlia del cocchiere, la futura "Silvia". Pubblica All'Italia e Sopra il monumento di Dante: il mondo letterario inizia a notarlo.</p>
+      </div>
+      <div class="tl-item"><div class="tl-dot"></div>
+        <p class="tl-year">1819</p>
+        <p class="tl-text">Tenta di fuggire da Recanati in segreto, ma Monaldo lo scopre e lo blocca. Grave crisi agli occhi: quasi cieco per mesi. Scrive L'infinito e La sera del dì di festa. Crisi filosofica decisiva verso il pessimismo cosmico.</p>
+      </div>
+      <div class="tl-item"><div class="tl-dot"></div>
+        <p class="tl-year">1822–1823</p>
+        <p class="tl-text">Prima uscita da Recanati: Roma, ospite degli zii Antici. La città lo delude profondamente: «un gran che di niente». Nessuno lo riconosce, la società romana lo annoia.</p>
+      </div>
+      <div class="tl-item"><div class="tl-dot"></div>
+        <p class="tl-year">1825–1827</p>
+        <p class="tl-text">Milano (collabora con l'editore Stella su Cicerone e Petrarca), Bologna, Firenze. Comincia a essere conosciuto negli ambienti letterari del nord Italia. Scrive le prime Operette morali.</p>
+      </div>
+      <div class="tl-item"><div class="tl-dot"></div>
+        <p class="tl-year">1828–1830</p>
+        <p class="tl-text">Ritorno obbligato a Recanati per ragioni economiche. Paradossalmente è il periodo più fecondo: scrive A Silvia, Le ricordanze, Il sabato del villaggio, La quiete dopo la tempesta, il Canto notturno. I "Grandi Idilli".</p>
+      </div>
+      <div class="tl-item"><div class="tl-dot"></div>
+        <p class="tl-year">1830–1833</p>
+        <p class="tl-text">Firenze: conosce Fanny Targioni Tozzetti, l'ultimo amore non corrisposto. Stringe amicizia profonda con Antonio Ranieri. Scrive i canti del "ciclo di Aspasia".</p>
+      </div>
+      <div class="tl-item"><div class="tl-dot"></div>
+        <p class="tl-year">1833–1837</p>
+        <p class="tl-text">Si trasferisce definitivamente a Napoli con Ranieri. Il clima mite gli giova temporaneamente. Scrive La ginestra e Il tramonto della luna. Muore il 14 giugno 1837.</p>
+      </div>
+    </div>
+
+    <h2 class="section-title">Teresa Fattorini: la vera Silvia — e il perché del nome</h2>
+    <div class="card">
+      <p class="card-title">Chi era Teresa Fattorini</p>
+      <p>Teresa Fattorini era la figlia del cocchiere dei Leopardi, Giovanni Fattorini. Lavorava come domestica in casa e svolgeva anche alcune mansioni di accudimento dei bambini — una sorta di tata part-time. Viveva in una casa vicina al palazzo. Leopardi la osservava dalla finestra del suo studiolo mentre tesseva al telaio e cantava. I due probabilmente si parlarono poco: le convenzioni sociali dell'epoca rendevano rari i contatti diretti tra un giovane nobile e una domestica. Teresa morì di tisi nel 1818, a soli 21 anni. Leopardi la ricordò nel canto <em>A Silvia</em> dieci anni dopo, nel 1828.</p>
+    </div>
+    <div class="curiosity">
+      <p class="curiosity-label">curiosità — perché "Silvia" e non "Teresa"?</p>
+      <p>La scelta del nome è rivelatrice. Il nome "Teresa" era per Leopardi emotivamente carico in senso negativo: lo associava alla madre Adelaide, il cui secondo nome era Teresa — figura di freddezza e controllo. Usarlo in una poesia elegiaca era impensabile. "Silvia" invece è un nome letterario e naturale insieme: deriva dal latino <em>silva</em> (foresta) e porta con sé il richiamo alla natura, alla libertà, alla giovinezza selvaggia. Era già il nome di una pastorella nella tradizione pastorale italiana (nel <em>Pastor fido</em> di Guarini, testo amatissimo nella letteratura del Seicento). Scegliere "Silvia" significa trasformare una persona reale in un simbolo universale: non più una ragazza specifica, ma la giovinezza stessa, la speranza, la primavera della vita — tutto ciò che viene spezzato troppo presto. È un atto poetico, non un omaggio personale.</p>
+    </div>
+
+    <h2 class="section-title">Le donne di Leopardi</h2>
+    <div class="card">
+      <p>Leopardi si innamorò più volte nella vita, sempre senza essere corrisposto. Non è un caso: le sue condizioni fisiche e la sua condizione sociale lo rendevano un partner difficile da immaginare, almeno agli occhi delle donne che frequentava.</p>
+    </div>
+    <div class="card">
+      <p class="card-title">Gertrude Cassi Lazzari (1817)</p>
+      <p>Cugina del padre, di 26 anni, si ferma a Recanati durante un viaggio. Il diciassettenne Giacomo se ne innamora perdutamente in pochi giorni. Non dice nulla, osserva. Quando lei parte, scrive il <em>Diario del primo amore</em> e il canto <em>Il primo amore</em>. È già tutto Leopardi: l'amore che non si dichiara, la distanza, la bellezza irraggiungibile.</p>
+    </div>
+    <div class="card">
+      <p class="card-title">Marianna Brighenti (1826)</p>
+      <p>Cantante e pianista bolognese, colta e ammirata. Leopardi la conosce durante il soggiorno bolognese. Le scrive alcune delle lettere più belle del suo epistolario. Lei risponde con cortesia, nulla di più. Leopardi commenta in una lettera all'amico: <em>«Sono amato da nessuno»</em>.</p>
+    </div>
+    <div class="card">
+      <p class="card-title">Fanny Targioni Tozzetti (1830–1833)</p>
+      <p>L'ultimo e più doloroso amore. Fanny è una donna colta, bella, frequentatrice dei migliori salotti fiorentini. Conosce Leopardi tramite Antonio Ranieri — e si interessa soprattutto a Ranieri. Leopardi lo sa, soffre in silenzio per mesi, poi esplode nella poesia: nascono i canti del "ciclo di Aspasia" — <em>Il pensiero dominante, Amore e Morte, A se stesso, Aspasia</em>. In <em>A se stesso</em> scrive versi di una durezza assoluta: <em>«Or poserai per sempre, / stanco mio cor»</em>. È il congedo definitivo dall'amore.</p>
+    </div>
+    <div class="curiosity">
+      <p class="curiosity-label">curiosità — Antonio Ranieri e l'amicizia più importante</p>
+      <p>L'amico più importante della vita di Leopardi non è una donna, ma un uomo: Antonio Ranieri, napoletano, patriota, letterato minore ma persona di grande generosità umana. Lo conosce a Firenze nel 1828. Diventa il suo punto di riferimento emotivo più solido: si trasferisce con lui a Napoli nel 1833 e lo assiste fisicamente fino alla morte. Ranieri dedicherà poi anni a curare e pubblicare le opere di Leopardi. La loro amicizia è uno degli esempi più belli di fedeltà intellettuale nella letteratura italiana.</p>
+    </div>
+
+    <h2 class="section-title">Gli ultimi anni: Napoli e la morte</h2>
+    <div class="card">
+      <p>Leopardi arriva a Napoli nel 1833 con Ranieri. La città lo affascina e lo stanca allo stesso tempo: è caotica, vitale, piena di contraddizioni. Il clima più mite lo aiuta nella salute per qualche tempo. Alle pendici del Vesuvio, a Torre del Greco, scrive <em>La ginestra</em> nel 1836 — il suo testamento poetico e filosofico. La salute peggiora rapidamente nell'estate del 1837. Muore il 14 giugno 1837, quasi certamente per insufficienza cardiaca dovuta all'idrope (accumulo di liquidi). Ha 38 anni. Ranieri lo assiste fino all'ultimo e lo fa seppellire nella chiesa di San Vitale e Agricola in Puzzuoli. Nel 1939 i resti vengono traslati a Parco Vergiliano a Napoli, dove riposano ancora oggi.</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== MODULO II: PENSIERO ===== -->
+<div id="pensiero" class="module">
+  <div class="hero">
+    <p class="hero-label">Modulo II — Il Pensiero</p>
+    <h1 class="hero-title">La filosofia di Leopardi</h1>
+    <p class="hero-tagline">Dal pessimismo storico al pessimismo cosmico</p>
+  </div>
+  <div class="content">
+
+    <h2 class="section-title">Leopardi filosofo: un caso unico in Italia</h2>
+    <div class="card">
+      <p>Leopardi è l'unico grande poeta italiano dell'Ottocento che sia anche un filosofo sistematico. Non un filosofo "di seconda mano" o divulgativo: le sue riflessioni nello Zibaldone mostrano una conoscenza profonda della tradizione filosofica occidentale (Platone, Aristotele, Epicuro, Lucrezio, Locke, Condillac, Helvétius) e la capacità di elaborare posizioni originali. La sua filosofia è una filosofia del dolore: parte dall'esperienza concreta dell'infelicità umana e cerca di spiegarla senza ricorrere a consolazioni religiose o ideologiche.</p>
+    </div>
+
+    <h2 class="section-title">I quattro concetti fondamentali</h2>
+    <div class="concetti-grid">
+      <div class="concetto">
+        <span class="concetto-tag">Concetto 1</span>
+        <h4>La natura matrigna</h4>
+        <p>La natura non è una madre benevola ma una "matrigna": genera gli esseri viventi e poi li distrugge, senza pietà e senza scopo. Il cosmo è indifferente al dolore umano. Non esiste provvidenza, non esiste giustizia cosmica.</p>
+      </div>
+      <div class="concetto">
+        <span class="concetto-tag">Concetto 2</span>
+        <h4>Il piacere infinito</h4>
+        <p>L'uomo desidera un piacere senza limiti, ma ogni oggetto reale è finito e delude. Il momento più intenso è il desiderio stesso, l'attesa, l'immaginazione. Solo il "vago" — ciò che non è ancora definito — può avvicinarsi all'infinito.</p>
+      </div>
+      <div class="concetto">
+        <span class="concetto-tag">Concetto 3</span>
+        <h4>Le illusioni necessarie</h4>
+        <p>Gli antichi erano più vitali perché le illusioni (gloria, patria, amore, eroi) li spingevano all'azione. La ragione moderna ha distrutto queste illusioni. Ma senza illusioni l'uomo è paralizzato davanti al nulla.</p>
+      </div>
+      <div class="concetto">
+        <span class="concetto-tag">Concetto 4</span>
+        <h4>La solidarietà umana</h4>
+        <p>La risposta finale: se la natura è nemica comune di tutti gli esseri, gli uomini devono smettere di combattersi tra loro e unirsi nella consapevolezza del male condiviso. È la dignità umana nell'era del disincanto.</p>
+      </div>
+    </div>
+
+    <h2 class="section-title">L'evoluzione del pensiero: tre fasi</h2>
+    <div class="card">
+      <p class="card-title">Come cambia Leopardi nel tempo</p>
+      <p>Il pensiero di Leopardi non è statico: evolve attraverso tre fasi distinte che gli studiosi hanno identificato con precisione. Il passaggio da una fase all'altra è sempre causato da un'esperienza concreta — una delusione, una malattia, un amore non corrisposto — che trasforma la visione del mondo.</p>
+    </div>
+    <div class="table-wrapper">
+      <table>
+        <tr><th>Fase</th><th>Periodo</th><th>Idea centrale</th><th>Chi è responsabile dell'infelicità</th></tr>
+        <tr>
+          <td><span class="fase-tag fase-1">Pessimismo storico</span></td>
+          <td>fino al 1819 ca.</td>
+          <td>Gli antichi erano felici grazie alle illusioni; la civiltà moderna e la ragione hanno distrutto queste illusioni, producendo infelicità.</td>
+          <td>La storia, la modernità, la ragione illuminista</td>
+        </tr>
+        <tr>
+          <td><span class="fase-tag fase-2">Pessimismo cosmico</span></td>
+          <td>1819–1830</td>
+          <td>L'infelicità non è prodotto della storia: anche gli antichi erano infelici. È la struttura stessa del cosmo e della natura a rendere necessaria l'infelicità di ogni essere vivente.</td>
+          <td>La natura, il cosmo, la struttura universale dell'essere</td>
+        </tr>
+        <tr>
+          <td><span class="fase-tag fase-3">Titanismo eroico</span></td>
+          <td>1830–1837</td>
+          <td>Prendere coscienza del male non paralizza: nobilita. La solidarietà umana è l'unica risposta degna di un essere razionale davanti a un cosmo indifferente.</td>
+          <td>— (il male esiste, ma si può stare in piedi)</td>
+        </tr>
+      </table>
+    </div>
+
+    <h2 class="section-title">La teoria del piacere</h2>
+    <div class="quote-block">
+      <span class="quote-mark">"</span>
+      <p class="quote-text">L'anima umana desidera sempre e mira unicamente al piacere. Questo piacere non è mai trovato nella realtà... Il desiderio di un piacere indefinito e immenso fa parte dell'essenza dell'anima umana.</p>
+      <p class="quote-source">— Zibaldone, 1820</p>
+    </div>
+    <div class="card">
+      <p>La teoria del piacere è il cuore del sistema leopardiano ed è anche la sua intuizione più moderna. L'uomo desidera un piacere assoluto, illimitato — ma ogni oggetto concreto che ottiene è finito, limitato, e quindi delude. Il gap tra desiderio infinito e realtà finita è la fonte strutturale dell'infelicità umana. Da questa teoria derivano due conseguenze importanti. La prima è poetica: solo ciò che è vago, indefinito, lontano può avvicinarsi all'idea di piacere infinito senza deludere immediatamente. La seconda è psicologica: il momento di massima intensità emotiva è l'attesa, non il possesso. Per questo Leopardi privilegia nella poesia le parole dell'evocazione — "sera", "lontano", "antico" — e non quelle della definizione.</p>
+    </div>
+
+    <h2 class="section-title">Lo Zibaldone</h2>
+    <div class="card">
+      <p class="card-title">Il diario del pensiero (1817–1832)</p>
+      <p>Lo <em>Zibaldone di pensieri</em> è un quaderno privato di 4.526 pagine manoscritte, scritto tra il 1817 e il 1832. Leopardi non l'ha mai destinato alla pubblicazione: era il laboratorio del suo pensiero, dove annotava riflessioni su filosofia, linguistica, filologia, estetica, psicologia, memorie personali, osservazioni sulla lingua italiana e sulle lingue antiche. Il testo è frammentario, a volte contraddittorio: mostra un pensiero vivo che si corregge, che cambia idea, che torna su se stesso. È uno dei documenti intellettuali più straordinari della letteratura italiana.</p>
+    </div>
+    <div class="curiosity">
+      <p class="curiosity-label">curiosità — lo Zibaldone e Nietzsche</p>
+      <p>Lo Zibaldone fu pubblicato solo nel 1898–1900, sessant'anni dopo la morte di Leopardi. Quando finalmente uscì, sconvolse i critici: non era il poeta romantico e malinconico che conoscevano, ma un filosofo rigoroso e radicale, un teorico del linguaggio anticipatore dei moderni studi di semiotica, quasi un precursore del nichilismo novecentesco. Friedrich Nietzsche non lesse mai Leopardi (non lo conobbe abbastanza bene). Eppure chiunque legga entrambi rimane stupito dalle convergenze: la morte di Dio, l'illusione come necessità vitale, la critica alla morale cristiana come negazione della vita, il dionisiaco come risposta all'angoscia. Due menti che partirono da premesse simili senza mai incontrarsi.</p>
+    </div>
+
+    <h2 class="section-title">Il rapporto con il Romanticismo</h2>
+    <div class="card">
+      <p>Leopardi è spesso classificato come "romantico", ma lui stesso rifiutò questa etichetta con energia. La celebre disputa con Madame de Staël (1816) e la successiva posizione di Leopardi nel dibattito classici-romantici è complessa: formalmente classicista (ama i Greci, usa la mitologia, crede nella forma elaborata), contenutisticamente modernissimo (il pessimismo cosmico, la critica al progresso, la fine delle illusioni sono temi tipicamente romantici). La verità è che Leopardi è inclassificabile: usa la forma classica per dire cose che il Romanticismo non aveva mai osato dire con tanta coerenza filosofica.</p>
+    </div>
+
+    <h2 class="section-title">Il rapporto con la religione</h2>
+    <div class="card">
+      <p>Leopardi non è un credente. Ma il suo ateismo non è militante come quello di Voltaire o dei filosofi illuministi: è un ateismo malinconico, che sente il peso di un universo senza Dio. Dio, se esistesse, sarebbe responsabile di un cosmo crudele. La natura — che nella tradizione cristiana è opera di Dio e quindi buona — in Leopardi diventa "matrigna". La religione cattolica, dominante nell'Italia del suo tempo, lo lascia indifferente o irritato: la vede come un sistema di consolazione falsa che impedisce agli uomini di guardare in faccia la verità. L'ultima grandezza dell'uomo, per Leopardi, è sapere la verità anche quando fa male.</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== MODULO III: OPERE ===== -->
+<div id="opere" class="module">
+  <div class="hero">
+    <p class="hero-label">Modulo III — Le Opere</p>
+    <h1 class="hero-title">Prose e Opere Maggiori</h1>
+    <p class="hero-tagline">Fai clic su un'opera per approfondire</p>
+  </div>
+  <div class="content">
+
+    <h2 class="section-title">Le Operette morali: filosofia in forma di dialogo</h2>
+    <div class="card">
+      <p>Le <em>Operette morali</em> (prima edizione 1827, edizione definitiva 1835) sono 24 prose filosofiche in forma di dialogo. Il modello è Luciano di Samosata, scrittore greco del II secolo d.C., celebre per i <em>Dialoghi dei morti</em> — conversazioni ironiche tra personaggi dell'Olimpo e del mondo dei defunti. Leopardi riprende questa forma per smontare sistematicamente le grandi illusioni umane: la felicità, il progresso, la gloria, la storia, l'utilità della ragione. Lo stile è volutamente lontano dal tono elegiaco dei Canti: è ironico, distaccato, a volte feroce, a volte comico. Un Leopardi che rideva esiste, ed è qui.</p>
+    </div>
+    <div class="card">
+      <p class="card-title">Il modello di Luciano e la tradizione del dialogo filosofico</p>
+      <p>Scegliere Luciano come modello è una scelta precisa. Luciano era un autore che la tradizione accademica italiana tendeva a sottovalutare — troppo ironico, troppo irriverente verso gli dèi e i filosofi. Per Leopardi invece quella ironia era esattamente lo strumento giusto per dire cose che nessun saggio tradizionale poteva dire altrettanto efficacemente. Il dialogo permette di mettere in bocca a personaggi allegorici verità scomode che un autore in prima persona faticherebbe a sostenere. Leopardi usa questa distanza con maestria.</p>
+    </div>
+
+    <div class="opera-grid">
+      <div class="opera-card" onclick="toggleOpera(this)">
+        <p class="opera-year">1824</p>
+        <p class="opera-name">Dialogo della Natura e di un Islandese</p>
+        <p class="opera-type">Operetta morale — il più celebre</p>
+        <p class="opera-detail">Un islandese che ha trascorso tutta la vita a fuggire ogni fonte di dolore — il freddo, il caldo, le intemperie, le bestie, gli uomini — si ritrova in Africa di fronte alla Natura stessa, imponente e gigantesca. Le pone la domanda fondamentale: perché ha creato gli esseri viventi per farli soffrire? La Natura risponde con indifferenza brutale: il mondo non è fatto per la felicità di nessuno. Gli esseri viventi sono solo strumenti di un ciclo eterno di creazione e distruzione. L'islandese chiede: allora che senso ha vivere? La Natura non risponde — viene interrotta da due leoni che divorano l'islandese. Il finale è insieme comico e brutale: la perfetta metafora di un cosmo che non dà risposte e non chiede permesso.</p>
+      </div>
+      <div class="opera-card" onclick="toggleOpera(this)">
+        <p class="opera-year">1832</p>
+        <p class="opera-name">Dialogo di un Venditore di almanacchi e di un Passeggere</p>
+        <p class="opera-type">Operetta morale — la più letta nelle scuole</p>
+        <p class="opera-detail">Brevissima (meno di una pagina) e perfetta nella costruzione. Un venditore di almanacchi augura a tutti un anno felice e vende i suoi calendari. Un passeggere lo ferma e gli fa una serie di domande: vorrebbe rivivere l'anno passato? No. Quello prima? No. Nessuno dei suoi anni? No. Eppure lei è convinto che il nuovo anno sarà felice? Sì. Il dialogo smonta con gentilezza implacabile l'ottimismo irrazionale: nessuno vorrebbe tornare al passato, eppure tutti si aspettano che il futuro sia migliore. Questa illusione — necessaria, irrazionale, bellissima — è l'unica cosa che ci tiene in vita. Senza di essa, non ce la faremmo.</p>
+      </div>
+      <div class="opera-card" onclick="toggleOpera(this)">
+        <p class="opera-year">1824</p>
+        <p class="opera-name">Dialogo di Tristano e di un amico</p>
+        <p class="opera-type">Operetta morale — il testamento filosofico</p>
+        <p class="opera-detail">L'ultima delle Operette, quasi un testamento intellettuale in forma di dialogo. Tristano — nome letterario che rimanda all'eroe medievale del dolore — è chiaramente un alter ego di Leopardi. Il suo amico lo accusa di essere "nemico degli uomini" e "pessimista rovinoso". Tristano risponde con forza: non è nemico degli uomini, è amico della verità. Preferisce la verità amara alla consolazione falsa. Non vuole illudersi. La grandezza dell'uomo sta nel saper guardare in faccia la realtà senza nascondersi in belle bugie. È la difesa più appassionata e diretta del pessimismo leopardiano come atto di onestà intellettuale, non di disperazione.</p>
+      </div>
+      <div class="opera-card" onclick="toggleOpera(this)">
+        <p class="opera-year">1824</p>
+        <p class="opera-name">Dialogo della Moda e della Morte</p>
+        <p class="opera-type">Operetta morale — la più ironica</p>
+        <p class="opera-detail">La Moda e la Morte si incontrano e si riconoscono come sorelle: entrambe figlie del Tempo, entrambe dedite a distruggere ciò che esiste per lasciare spazio al nuovo. La Moda spiega di operare nel mondo dei vivi: cambia costumi, gusti, abitudini, valori. Uccide "dolcemente", senza che nessuno se ne accorga. La Morte uccide i corpi; la Moda uccide le idee, le tradizioni, i legami. Insieme coprono tutto il campo della distruzione. È una satira raffinata e feroce della società moderna ossessionata dalla novità per la novità, incapace di fidelità a qualsiasi cosa.</p>
+      </div>
+      <div class="opera-card" onclick="toggleOpera(this)">
+        <p class="opera-year">1824</p>
+        <p class="opera-name">Dialogo di Plotino e di Porfirio</p>
+        <p class="opera-type">Operetta morale — sul suicidio</p>
+        <p class="opera-detail">Due filosofi neoplatonici discutono del suicidio. Porfirio (che storicamente tentò il suicidio) vorrebbe togliersi la vita per sfuggire al dolore. Plotino lo convince a non farlo — non con argomenti religiosi, ma con argomenti filosofici: il suicidio è una risposta egoista che abbandona chi ti vuole bene e non risolve nulla. La solidarietà verso gli altri è l'unica ragione per restare in vita. È una delle prese di posizione più umane e inaspettate di Leopardi, il filosofo del pessimismo assoluto.</p>
+      </div>
+      <div class="opera-card" onclick="toggleOpera(this)">
+        <p class="opera-year">1824</p>
+        <p class="opera-name">Dialogo di Federico Ruysch e delle sue mummie</p>
+        <p class="opera-type">Operetta morale — la morte parlante</p>
+        <p class="opera-detail">Il medico olandese Frederik Ruysch (1638–1731), famoso per le sue collezioni anatomiche, sente i suoi cadaveri cantare. Li interroga: com'è morire? Dolce, rispondono — l'agonia è il momento peggiore, poi la morte è come addormentarsi dolcemente. È un capovolgimento sorprendente: la morte non è terribile, è la vita con le sue attese deluse ad essere il vero dolore. Uno dei dialoghi più originali e stilisticamente riusciti della raccolta.</p>
+      </div>
+    </div>
+
+    <h2 class="section-title">Lo Zibaldone e le Lettere</h2>
+    <div class="opera-grid">
+      <div class="opera-card" onclick="toggleOpera(this)">
+        <p class="opera-year">1817–1832</p>
+        <p class="opera-name">Zibaldone di pensieri</p>
+        <p class="opera-type">Diario filosofico e letterario — 4.526 pagine</p>
+        <p class="opera-detail">Il laboratorio del pensiero leopardiano. Scritto tra il 1817 e il 1832, contiene riflessioni su: teoria del linguaggio (le parole vague sono più evocative di quelle precise), estetica (il bello è sempre un po' indefinito), filosofia morale (l'illusione è necessaria alla vita), filologia classica (commenti su testi greci e latini), psicologia (l'analisi del desiderio come struttura fondamentale dell'anima umana), storia della letteratura italiana. Il tono è sempre personale, a volte autobiografico. Pubblicato postumo nel 1898-1900, è oggi considerato uno dei grandi testi della filosofia italiana moderna. La prima edizione critica completa in italiano è del 1900; in inglese è arrivata solo nel 2013.</p>
+      </div>
+      <div class="opera-card" onclick="toggleOpera(this)">
+        <p class="opera-year">dal 1817</p>
+        <p class="opera-name">Epistolario</p>
+        <p class="opera-type">Corrispondenza privata — oltre 900 lettere</p>
+        <p class="opera-detail">L'epistolario leopardiano conta oltre 900 lettere, scritte tra il 1811 e il 1837. Sono un'opera letteraria a tutti gli effetti: vivaci, ironiche, autobiografiche, spesso commoventi. Le lettere a Pietro Giordani (1817-1826) rivelano il Leopardi giovane, assetato di conoscenza e di mondo, capace di gioia intellettuale intensa. Le lettere alla famiglia durante i viaggi mostrano un uomo concreto, a volte ironico, a volte irritato. Le lettere degli ultimi anni a Napoli documentano il corpo sempre più debole ma la mente ancora vivissima. In alcune lettere — quella al padre del 1819 in cui chiede di poter lavorare come amanuense a Milano — si sente tutta la disperazione di un genio rinchiuso.</p>
+      </div>
+      <div class="opera-card" onclick="toggleOpera(this)">
+        <p class="opera-year">1813–1817</p>
+        <p class="opera-name">Scritti giovanili</p>
+        <p class="opera-type">Opere erudite e filologiche</p>
+        <p class="opera-detail">Prima ancora dei Canti e delle Operette, Leopardi produce una quantità stupefacente di opere erudite: la Storia dell'astronomia (1813, scritto a 15 anni), il Saggio sopra gli errori popolari degli antichi (1815), traduzioni dell'Odissea, dell'Eneide e di Mosco, commenti a Porfirio, edizioni critiche di Frontone e Sinesio. Questi lavori giovanili dimostrano una padronanza tecnica della filologia classica che fece stupire i professori dell'università di Macerata — un ragazzo di provincia che non aveva mai frequentato alcuna scuola.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== MODULO IV: I CANTI ===== -->
+<div id="canti" class="module">
+  <div class="hero">
+    <p class="hero-label">Modulo IV — I Canti</p>
+    <h1 class="hero-title">La poesia leopardiana</h1>
+    <p class="hero-tagline">Il vago, l'indefinito, il ricordo come salvezza</p>
+  </div>
+  <div class="content">
+
+    <h2 class="section-title">La teoria della poesia: il vago e l'indefinito</h2>
+    <div class="card">
+      <p>Per Leopardi la poesia non è ornamento né sfogo sentimentale: è una forma di conoscenza. La sua poetica — elaborata nello Zibaldone tra il 1819 e il 1821 — si fonda sul concetto di "vago e indefinito". L'idea è questa: alcune parole della lingua italiana producono un piacere estetico superiore perché non definiscono con precisione, ma evocano senza delimitare. "Sera", "lontano", "antico", "remoto", "infinito" — queste parole aprono nell'immaginazione uno spazio indeterminato che stimola il desiderio senza mai soddisfarlo completamente. Per questo sono bellissime. Al contrario, le parole scientifiche e tecniche sono necessarie ma brutte: chiudono invece di aprire. La poesia è l'arte di usare le parole che aprono.</p>
+    </div>
+    <div class="curiosity">
+      <p class="curiosity-label">curiosità — la siepe come metafora della poesia</p>
+      <p>La siepe de <em>L'infinito</em> non è solo un dettaglio paesaggistico: è la metafora perfetta della poetica del vago e indefinito. Una siepe impedisce di vedere l'orizzonte — ma è proprio questo che stimola l'immaginazione. Se potessimo vedere tutto, l'immaginazione si fermerebbe. Il limite fisico produce la libertà immaginativa. Leopardi lo dice esplicitamente nello Zibaldone: "è proprio delle cose lontane, delle cose indistinte, delle cose semiconosceute" di produrre il massimo piacere estetico. La nebbia è più bella della luce piena. Il vago è superiore al preciso.</p>
+    </div>
+
+    <h2 class="section-title">La metrica: la canzone libera leopardiana</h2>
+    <div class="card">
+      <p>Leopardi inventa una forma metrica originale che gli studiosi chiamano "canzone libera leopardiana". Le sue caratteristiche: strofe di lunghezza variabile (da 6 a 20 versi), endecasillabi (11 sillabe) e settenari (7 sillabe) liberamente alternati, schema rimario non fisso (le rime compaiono, ma non seguono un pattern prestabilito), nessuna strofazione fissa. Era una rivoluzione formale per l'Italia dell'Ottocento, dominata dal Petrarchismo con le sue canzone di strofe regolari e rime obbligate. Leopardi voleva che il metro seguisse il respiro del pensiero emotivo, non le convenzioni retoriche. I contemporanei lo trovarono strano; Carducci e D'Annunzio ne compresero la grandezza.</p>
+    </div>
+
+    <h2 class="section-title">Le fasi dei Canti</h2>
+    <div class="table-wrapper">
+      <table>
+        <tr><th>Fase</th><th>Canti principali</th><th>Caratteristiche</th></tr>
+        <tr>
+          <td><span class="fase-tag fase-1">Canzoni civili (1818–1822)</span></td>
+          <td><em>All'Italia, Sopra il monumento di Dante, Ad Angelo Mai</em></td>
+          <td>Ispirazione classica, tono eroico-patriottico, metrica tradizionale. Critica alla decadenza italiana e all'indifferenza verso la storia.</td>
+        </tr>
+        <tr>
+          <td><span class="fase-tag fase-2">Piccoli Idilli (1819–1821)</span></td>
+          <td><em>L'infinito, La sera del dì di festa, Alla luna, Lo spavento notturno</em></td>
+          <td>Interiorità profonda, paesaggio come proiezione dell'anima, verso libero. Sono brevi, intimi, costruiti su momenti di percezione singola.</td>
+        </tr>
+        <tr>
+          <td><span class="fase-tag fase-2">Grandi Idilli (1828–1830)</span></td>
+          <td><em>A Silvia, Le ricordanze, Il sabato del villaggio, La quiete dopo la tempesta, Canto notturno di un pastore errante dell'Asia</em></td>
+          <td>Più ampi e articolati. Il ricordo come meccanismo poetico centrale. Confronto tra speranza giovanile e realtà adulta. Scritti durante il ritorno forzato a Recanati.</td>
+        </tr>
+        <tr>
+          <td><span class="fase-tag fase-3">Ciclo di Aspasia (1831–1834)</span></td>
+          <td><em>Il pensiero dominante, Amore e Morte, A se stesso, Aspasia, Consalvo</em></td>
+          <td>Nati dalla delusione per Fanny Targioni Tozzetti. L'amore come forza cosmica e distruttiva. Tono più oscuro, quasi disperato. "A se stesso" è il congedo definitivo dall'amore.</td>
+        </tr>
+        <tr>
+          <td><span class="fase-tag fase-3">Poesie della maturità (1835–1836)</span></td>
+          <td><em>La ginestra o il fiore del deserto, Il tramonto della luna, Sopra un basso rilievo antico sepolcrale</em></td>
+          <td>Titanismo eroico, solidarietà umana, rifiuto fermo delle illusioni consolatorie. La ginestra è il testamento poetico e filosofico.</td>
+        </tr>
+      </table>
+    </div>
+
+    <h2 class="section-title">Analisi ravvicinata: cinque canti essenziali</h2>
+
+    <div class="poesia-block">
+      <p class="poesia-title">L'infinito (1819) — Il più celebre</p>
+      <p class="poesia-versi">Sempre caro mi fu quest'ermo colle,
+e questa siepe, che da tanta parte
+dell'ultimo orizzonte il guardo esclude.
+Ma sedendo e mirando, interminati
+spazi di là da quella, e sovrumani
+silenzi, e profondissima quiete
+io nel pensier mi fingo; ove per poco
+il cor non si spaura. E come il vento
+odo stormir tra queste piante, io quello
+infinito silenzio a questa voce
+vo comparando: e mi sovvien l'eterno,
+e le morte stagioni, e la presente
+e viva, e il suon di lei. Così tra questa
+immensità s'annega il pensier mio:
+e il naufragar m'è dolce in questo mare.</p>
+      <p class="poesia-commento">15 endecasillabi sciolti — forma apparentemente semplice, in realtà costruita con precisione assoluta. Il colle è il Monte Tabor a Recanati. La siepe fisicamente presente impedisce la vista e stimola l'immaginazione. La struttura è in due movimenti: il primo (vv.1-8) è visivo — il poeta "si finge" spazi infiniti oltre la siepe; il secondo (vv.8-15) è uditivo — il vento produce un suono che il poeta confronta con il silenzio immaginato. Dal confronto nasce il senso dell'eterno. Il finale è paradossale: "naufragare" nell'infinito — perdere se stessi nel tutto — è dolce. L'annullamento del sé non spaventa, attrae. È uno dei quindici versi più commentati della letteratura italiana.</p>
+    </div>
+
+    <div class="poesia-block">
+      <p class="poesia-title">A Silvia (1828) — La giovinezza tradita</p>
+      <p class="poesia-versi">Silvia, rimembri ancora
+quel tempo della tua vita mortale,
+quando beltà splendeva
+negli occhi tuoi ridenti e fuggitivi,
+e tu, lieta e pensosa, il limitare
+di gioventù salivi?
+
+[...]
+
+Anche peria tra poco
+la speranza mia dolce: agli anni miei
+anche negaro i fati
+la giovinezza. Ahi come,
+come passata sei,
+cara compagna dell'età mia nova,
+mia lacrimata speme!</p>
+      <p class="poesia-commento">Scritto nel 1828, dieci anni dopo la morte di Teresa Fattorini. Silvia non è solo una persona: è il simbolo della giovinezza stessa, della speranza, di tutto ciò che la vita promette e non mantiene. La struttura è a doppio binario: la storia di Silvia (la ragazza che tesseva e cantava, morta di tisi) e la storia del poeta (la giovinezza rubata dalla malattia) si intrecciano e convergono nello stesso destino spezzato. La "speranza" finale — personificata — muore con Silvia. Non è la morte di una persona: è la morte della speranza in quanto tale. Il verso finale "mia lacrimata speme" è uno dei più famosi della lirica italiana.</p>
+    </div>
+
+    <div class="poesia-block">
+      <p class="poesia-title">Il sabato del villaggio (1829) — L'attesa come forma di felicità</p>
+      <p class="poesia-versi">La donzelletta vien dalla campagna,
+in sul calar del sole,
+col suo fascio dell'erba; e reca in mano
+un mazzolin di rose e di viole,
+onde, siccome suole,
+ornare ella si appresta
+dimani, al dì di festa, il petto e il crine.
+
+[...]
+
+Garzoncello scherzoso,
+cotesta età fiorita
+è come un giorno d'allegrezza pieno,
+giorno chiaro, sereno,
+che precorre alla festa di tua vita.</p>
+      <p class="poesia-commento">Il sabato del villaggio è il giorno più bello della settimana — non perché sia già festa, ma perché la festa deve ancora arrivare. È l'attesa a essere felice, non il possesso. Il canto è costruito su una serie di scene: la giovane che torna dai campi, la vecchia sul balcone, i ragazzi che giocano, il falegname che lavora fino a tardi. Alla fine il poeta si rivolge a un ragazzo: goditi questa età perché è il tuo "sabato", la tua attesa. La domenica della vita — la giovinezza realizzata, l'età adulta piena — sarà inevitabilmente deludente. La vera felicità è nell'attesa, non nel compimento.</p>
+    </div>
+
+    <div class="poesia-block">
+      <p class="poesia-title">Canto notturno di un pastore errante dell'Asia (1830)</p>
+      <p class="poesia-versi">Che fai tu, luna, in ciel? dimmi, che fai,
+silenziosa luna?
+Sorgi la sera, e vai,
+contemplando i deserti; indi ti posi.
+Ancor non sei tu paga
+di riandare i sempiterni calli?
+Ancor non prendi a schivo, ancor sei vaga
+di mirar queste valli?</p>
+      <p class="poesia-commento">Uno dei canti più ampi e filosoficamente densi. Un pastore asiatico (immagine appresa da un libro di viaggi in Asia centrale) interroga la luna sul senso della sua esistenza e, per estensione, sul senso dell'esistenza umana. La luna va e viene senza rispondere. Il pastore si chiede se un gregge sia più felice di lui, perché almeno non sa di essere destinato a morire. La domanda centrale è: a cosa serve la vita? Perché viviamo? La luna — come la Natura dell'Islandese — non risponde. Il silenzio cosmico è la risposta. Sei strofe di grande ampiezza, con un registro linguistico tra il colloquiale e il sublime.</p>
+    </div>
+
+    <div class="poesia-block">
+      <p class="poesia-title">La ginestra o il fiore del deserto (1836) — Il testamento poetico</p>
+      <p class="poesia-versi">Qui su l'arida schiena
+del formidabil monte
+sterminator Vesevo,
+la qual null'altro allegra arbor né fiore,
+tuoi cespi solitari intorno spargi,
+odorata ginestra,
+contenta dei deserti.</p>
+      <p class="poesia-commento">L'ultimo grande canto, scritto alle pendici del Vesuvio nel 1836, un anno prima della morte. La ginestra — pianta selvatica dal fiore giallo che cresce sul vulcano che distrugge tutto — è il simbolo definitivo dell'uomo che conosce la sua condizione ma non si rassegna né si illude. Il canto è anche una polemica feroce contro il "risorgimento morale" dell'ottimismo romantico-patriottico e contro chi crede nel progresso come soluzione di tutti i mali: per Leopardi è la nuova, più pericolosa delle illusioni. La vera saggezza — e la vera dignità umana — consiste nel guardare in faccia la realtà, rifiutare ogni consolazione falsa, e unirsi agli altri esseri umani nella consapevolezza del male comune. Il canto si chiude con la profezia della prossima eruzione del Vesuvio che distruggerà anche le città attorno: la natura è più forte di tutto ciò che l'uomo costruisce.</p>
+    </div>
+
+    <div class="curiosity">
+      <p class="curiosity-label">curiosità — il metro leopardiano e la sua influenza</p>
+      <p>La canzone libera leopardiana influenzò profondamente la poesia italiana successiva. Carducci la studiò e la rispettò, pur optando per soluzioni metriche diverse (le odi barbare). D'Annunzio la riprese e la elaborò. Nel Novecento, poeti come Montale e Ungaretti — pur distantissimi nel tono — riconoscevano il debito con Leopardi nella liberazione del verso dalla tirannia dello schema fisso. La traduzione dei Canti in altre lingue ha sempre rappresentato una sfida enorme: la musicalità del verso leopardiano è strettamente legata alla fonetica italiana e quasi intraducibile.</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== MODULO V: RECANATI ===== -->
+<div id="recanati" class="module">
+  <div class="hero">
+    <p class="hero-label">Modulo V — I Luoghi</p>
+    <h1 class="hero-title">Recanati: la città di Leopardi</h1>
+    <p class="hero-tagline">Casa Leopardi · Il Colle dell'Infinito · Il Centro Nazionale di Studi Leopardiani</p>
+  </div>
+  <div class="content">
+
+    <h2 class="section-title">Casa Leopardi</h2>
+    <div class="recanati-box">
+      <div class="recanati-header">
+        <span class="recanati-icon">🏛</span>
+        <div>
+          <p class="recanati-htitle">Palazzo Leopardi, Recanati</p>
+          <p class="recanati-subtitle">Via Risorgimento 14 — ancora di proprietà della famiglia</p>
+        </div>
+      </div>
+      <div class="recanati-body">
+        <p>Palazzo Leopardi è un palazzo nobiliare del XVIII secolo, ancora oggi di proprietà degli eredi diretti della famiglia: i discendenti del fratello Carlo Leopardi abitano e gestiscono il palazzo. È uno dei pochissimi casi in Italia di casa di un grande scrittore rimasta alla stessa famiglia per oltre due secoli — un patrimonio vivo, non musealizzato.</p>
+        <p><strong>La Biblioteca:</strong> Cuore del palazzo, con oltre 20.000 volumi originali. Molti recano le annotazioni a matita di Giacomo sui margini. Le scaffalature originali del Settecento sono ancora integre. La luce entra da finestre alte, esattamente come ai tempi di Leopardi. È possibile vederla durante le visite guidate.</p>
+        <p><strong>Lo studiolo di Giacomo:</strong> La piccola stanza dove lavorava, con la finestra che dà sul cortile interno. Da quella finestra osservava Teresa Fattorini mentre tesseva. La finestra è ancora lì, identica a 200 anni fa.</p>
+        <p><strong>I manoscritti autografi:</strong> Casa Leopardi conserva manoscritti autografi dei Canti e dello Zibaldone. Le bozze mostrano cancellature, riscritture, varianti: si vede il poeta al lavoro, alla ricerca della parola esatta. Sono tra i documenti letterari più preziosi d'Italia.</p>
+        <div class="info-row">
+          <span class="info-chip">Aperto su prenotazione</span>
+          <span class="info-chip">Visite guidate</span>
+          <span class="info-chip">Biblioteca visitabile</span>
+          <span class="info-chip">leopardi.it</span>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="section-title">Il Centro Nazionale di Studi Leopardiani</h2>
+    <div class="recanati-box">
+      <div class="recanati-header">
+        <span class="recanati-icon">📚</span>
+        <div>
+          <p class="recanati-htitle">CNSL — Centro Nazionale di Studi Leopardiani</p>
+          <p class="recanati-subtitle">Centro di ricerca internazionale fondato nel 1937</p>
+        </div>
+      </div>
+      <div class="recanati-body">
+        <p>Il CNSL fu fondato a Recanati nel 1937, nel centenario della morte di Leopardi, per iniziativa del critico letterario Raffaele Mattioli e di un gruppo di intellettuali che volevano creare un centro permanente di ricerca leopardiana. Oggi è il principale centro di studi leopardiani al mondo: organizza convegni internazionali, pubblica la rivista scientifica <em>Quaderni leopardiani</em>, mantiene un archivio digitale delle opere e dei manoscritti, e promuove borse di studio per ricercatori italiani e stranieri.</p>
+        <p>La sede è in Palazzo Venieri, a poca distanza da Casa Leopardi. La biblioteca specialistica del CNSL conta decine di migliaia di volumi su Leopardi e il suo contesto culturale, compresi gli studi critici pubblicati in tutto il mondo.</p>
+        <p>Ogni anno il CNSL organizza la "Settimana leopardiana" — una serie di eventi aperti al pubblico, con conferenze, letture poetiche e mostre — che attira studiosi da Europa, America e Asia. Le scuole possono partecipare a programmi didattici specifici.</p>
+        <div class="info-row">
+          <span class="info-chip">Fondato nel 1937</span>
+          <span class="info-chip">Rivista Quaderni leopardiani</span>
+          <span class="info-chip">Archivio digitale</span>
+          <span class="info-chip">Borse di studio internazionali</span>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="section-title">Il Colle dell'Infinito e il paesaggio leopardiano</h2>
+    <div class="card">
+      <p class="card-title">Monte Tabor: dove nacque la poesia</p>
+      <p>Il "colle" citato ne <em>L'infinito</em> è il colle di Sant'Elía, tradizionalmente denominato Monte Tabor, a circa un chilometro dal centro di Recanati. Leopardi lo frequentava spesso nei suoi pomeriggi di studio. Oggi un sentiero pedonale porta dalla città fino in cima. Dal colle si vede lo stesso panorama che Leopardi vide: le colline marchigiane degradanti verso l'Adriatico, spesso avvolte in una leggera foschia che rende indefiniti i contorni — esattamente il paesaggio del "vago e indefinito" che è alla base della sua poetica.</p>
+    </div>
+    <div class="curiosity">
+      <p class="curiosity-label">curiosità — il patrimonio UNESCO 2023</p>
+      <p>Nel 2023, il sito "Colline di Leopardi, paesaggio culturale della poesia" è stato inserito nella lista del Patrimonio Mondiale UNESCO. Il riconoscimento è inusuale: non protegge un monumento specifico o un sito archeologico, ma un intero paesaggio culturale — le colline, il colle dell'Infinito, il centro storico di Recanati, Casa Leopardi, e il territorio marchigiano che compare nei Canti. L'idea di fondo è che i luoghi fisici non siano solo sfondo dell'opera, ma parte integrante di essa: il paesaggio è la poesia. È un modo originale di pensare alla letteratura come patrimonio dell'umanità.</p>
+    </div>
+
+    <h2 class="section-title">La piazza e il "borgo selvaggio"</h2>
+    <div class="card">
+      <p>Leopardi definiva Recanati «il borgo selvaggio» e ne detestava la picciolezza mentale, il conformismo, il fatto che tutti sapessero tutto di tutti. Tentò di fuggire nel 1819 e ci riuscì solo nel 1822, a 24 anni. Eppure, quando finalmente viaggiò — Roma (delusione), Bologna (piacevole ma non risolutiva), Firenze (meglio, ma non abbastanza) — scoprì che il problema non era Recanati. Il problema era lui: la sua salute, la sua incapacità di inserirsi pienamente nel mercato letterario, la sua distanza dalle mode del tempo. Tornò a Recanati nel 1828–30 per ragioni economiche. Fu il periodo più creativo della sua vita. Il "borgo selvaggio" era la sua Musa — e lui, per quanto ci soffrisse, ne aveva bisogno.</p>
+    </div>
+    <div class="card">
+      <p class="card-title">Napoli: l'ultima città</p>
+      <p>A Napoli Leopardi arriva nel 1833 con Antonio Ranieri. La città lo affascina: è caotica, viva, piena di umanità — tutto l'opposto di Recanati. Il clima del sud lo aiuta temporaneamente nella salute. Alle pendici del Vesuvio, a Torre del Greco, scrive <em>La ginestra</em>. Muore a Napoli il 14 giugno 1837. I resti sono oggi al Parco Vergiliano di Napoli, in un monumento funebre vicino alla tomba di Virgilio — un accostamento che sarebbe piaciuto al poeta: il grande classico antico e il suo allievo moderno, vicini nella morte come nella lingua.</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== MODULO VERIFICA: LOGIN + QUIZ ===== -->
+<div id="quiz" class="module">
+  <div class="hero">
+    <p class="hero-label">Verifica finale</p>
+    <h1 class="hero-title">Test su Leopardi</h1>
+    <p class="hero-dates">20 domande · 30 secondi ciascuna · Accesso con email istituzionale</p>
+    <p class="hero-tagline">Inserisci i tuoi dati per iniziare la verifica</p>
+  </div>
+
+  <!-- LOGIN FORM -->
+  <div id="loginSection">
+    <div class="login-wrap">
+      <h2>Accesso alla verifica</h2>
+      <p class="sub">Compila tutti i campi. L'email deve essere istituzionale (estensione <strong>.edu.it</strong>). Ogni indirizzo può svolgere il test una sola volta.</p>
+
+      <div class="form-row">
+        <label>Nome *</label>
+        <input type="text" id="f-nome" placeholder="es. Marco">
+        <p class="err" id="err-nome">Campo obbligatorio.</p>
+      </div>
+      <div class="form-row">
+        <label>Cognome *</label>
+        <input type="text" id="f-cognome" placeholder="es. Rossi">
+        <p class="err" id="err-cognome">Campo obbligatorio.</p>
+      </div>
+      <div class="form-row">
+        <label>Classe *</label>
+        <input type="text" id="f-classe" placeholder="es. 5A">
+        <p class="err" id="err-classe">Campo obbligatorio.</p>
+      </div>
+      <div class="form-row">
+        <label>Sezione *</label>
+        <input type="text" id="f-sezione" placeholder="es. Informatica">
+        <p class="err" id="err-sezione">Campo obbligatorio.</p>
+      </div>
+      <div class="form-row">
+        <label>Email istituzionale *</label>
+        <input type="email" id="f-email" placeholder="nome.cognome@scuola.edu.it">
+        <p class="err" id="err-email">Inserisci un'email valida con estensione .edu.it</p>
+      </div>
+
+      <button class="login-btn" onclick="doLogin()">Inizia la verifica</button>
+      <p class="login-note">I dati vengono usati solo per identificare il test. Non sono trasmessi a server esterni.</p>
+    </div>
+  </div>
+
+  <!-- QUIZ ENGINE -->
+  <div id="quizSection" style="display:none;">
+    <div class="quiz-engine">
+      <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="progressFill" style="width:0%"></div></div>
+      <div class="quiz-meta">
+        <span id="qCounter">Domanda 1 di 20</span>
+        <div class="quiz-timer" id="timerDisplay">30</div>
+      </div>
+      <div id="qCardContainer"></div>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div id="resultsSection" style="display:none;">
+    <div class="result-wrap">
+      <div class="result-score-box">
+        <div class="result-score-num" id="rScoreNum"></div>
+        <div class="result-score-label" id="rScoreLabel"></div>
+        <div class="result-voto" id="rVoto"></div>
+        <div class="result-meta" id="rMeta"></div>
+      </div>
+      <div id="rDetail"></div>
+      <button class="dl-btn" onclick="downloadPDF()">Scarica il PDF del risultato</button>
+    </div>
+  </div>
+
+  <!-- ALREADY DONE -->
+  <div id="alreadyDoneSection" style="display:none;">
+    <div class="locked-msg">
+      <h3>Verifica già completata</h3>
+      <p>Questo indirizzo email ha già svolto il test. Ogni indirizzo può accedere alla verifica una sola volta.<br><br>Contatta il docente se ritieni ci sia un errore.</p>
+    </div>
+  </div>
+
+</div><!-- end quiz module -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+/* ========= NAV ========= */
+function showModule(id) {
+  document.querySelectorAll('.module').forEach(m => m.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const idx = ['vita','pensiero','opere','canti','recanati','quiz'].indexOf(id);
+  document.querySelectorAll('.nav-btn')[idx].classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function toggleOpera(el) {
+  const wasOpen = el.classList.contains('expanded');
+  document.querySelectorAll('.opera-card').forEach(c => c.classList.remove('expanded'));
+  if (!wasOpen) el.classList.add('expanded');
+}
+
+/* ========= POOL DI 50 DOMANDE ========= */
+const POOL = [
+  {q:"In quale città nasce Giacomo Leopardi?", opts:["Napoli","Firenze","Recanati","Roma"], ans:2, exp:"Leopardi nasce a Recanati, nelle Marche, il 29 giugno 1798."},
+  {q:"In quale anno nasce Giacomo Leopardi?", opts:["1778","1788","1798","1808"], ans:2, exp:"Giacomo Leopardi nasce il 29 giugno 1798 a Recanati."},
+  {q:"In quale anno muore Leopardi?", opts:["1827","1832","1837","1845"], ans:2, exp:"Leopardi muore a Napoli il 14 giugno 1837, assistito dall'amico Antonio Ranieri. Aveva 38 anni."},
+  {q:"Come si chiamava il padre di Leopardi?", opts:["Giacinto","Monaldo","Cesare","Luigi"], ans:1, exp:"Il padre si chiamava Monaldo Leopardi, conte, uomo di vasta cultura ma di idee politicamente reazionarie e ultracattoliche."},
+  {q:"Come si chiamava la madre di Leopardi?", opts:["Matilde Antici","Giovanna Ranieri","Adelaide Antici","Caterina Leopardi"], ans:2, exp:"La madre era Adelaide Antici, donna di grande severità e autorità, che gestiva le finanze di famiglia con rigore assoluto."},
+  {q:"Chi era 'Silvia' nella realtà?", opts:["Una cantante bolognese","Teresa Fattorini, figlia del cocchiere","Fanny Targioni Tozzetti","Gertrude Cassi Lazzari"], ans:1, exp:"Teresa Fattorini era la figlia del cocchiere di famiglia. Morì di tisi nel 1818 a 21 anni. Leopardi la chiamò 'Silvia' in un canto del 1828."},
+  {q:"Perché Leopardi scelse il nome 'Silvia' anziché 'Teresa'?", opts:["Teresa era già usato in un'altra poesia","Il nome Teresa era associato alla madre, figura fredda; Silvia (da silva=foresta) evocava natura e libertà","Era una convenzione poetica dell'epoca","Teresa non lo aveva mai autorizzato"], ans:1, exp:"Il nome Teresa richiamava la madre Adelaide, il cui secondo nome era Teresa. Silvia, dal latino silva (foresta), evocava natura, giovinezza e libertà."},
+  {q:"Che cosa erano i 'sette anni di studio matto e disperatissimo'?", opts:["Gli anni universitari a Bologna","Il periodo di studio autonomo nella biblioteca paterna (1809-1816) che rovinò la sua salute","Gli anni di esilio a Napoli","Il periodo trascorso a Roma senza successo"], ans:1, exp:"Leopardi studiò da solo fino a 10 ore al giorno nella biblioteca paterna tra il 1809 e il 1816, rovindandosi la vista, la colonna vertebrale e la salute in modo permanente."},
+  {q:"Come ottenne Leopardi il permesso di leggere i libri proibiti dalla Chiesa?", opts:["Il padre glielo concesse in segreto","Li lesse di nascosto senza chiedere","Scrisse al vescovo di Recanati chiedendo una dispensa ecclesiastica formale","Aspettò di diventare maggiorenne"], ans:2, exp:"A circa 16 anni, Leopardi scrisse direttamente al vescovo di Recanati, spiegando i propri studi e chiedendo formalmente la dispensa. Il vescovo gliela concesse, restando colpito dalla maturità della richiesta."},
+  {q:"Quanti volumi contava circa la biblioteca di Monaldo Leopardi?", opts:["2.000","5.000","10.000","Oltre 20.000"], ans:3, exp:"La biblioteca di Monaldo Leopardi contava oltre 20.000 volumi — una delle più grandi biblioteche private dell'Italia centrale dell'Ottocento."},
+  {q:"Chi erano i precettori che insegnarono a Giacomo in casa?", opts:["Due professori universitari di Macerata","I preti don Vincenzo Diotallevi e don Sebastiano Sanchini","Il padre Monaldo in persona","Un precettore francese e uno tedesco"], ans:1, exp:"Don Vincenzo Diotallevi insegnava latino, grammatica e retorica; don Sebastiano Sanchini si occupava di catechismo, storia sacra e aritmetica. Giacomo li superò rapidamente."},
+  {q:"Chi fu il primo mentore intellettuale di Leopardi?", opts:["Alessandro Manzoni","Pietro Giordani","Antonio Ranieri","Vincenzo Monti"], ans:1, exp:"Pietro Giordani, letterato di Piacenza, fu il primo adulto a trattare Leopardi da pari e a riconoscere il suo talento. Il loro carteggio inizia nel 1817."},
+  {q:"Chi fu il più caro amico di Leopardi negli ultimi anni?", opts:["Pietro Giordani","Carlo Leopardi","Antonio Ranieri","Giovanni Berchet"], ans:2, exp:"Antonio Ranieri, letterato e patriota napoletano, fu l'amico più fedele degli ultimi anni. Si trasferì con Leopardi a Napoli nel 1833 e lo assistette fino alla morte."},
+  {q:"Cosa definiva Leopardi con l'espressione 'borgo selvaggio'?", opts:["Napoli","Roma","Recanati","Un paesaggio immaginario delle Marche"], ans:2, exp:"Leopardi chiamava 'borgo selvaggio' la sua Recanati, che detestava per la sua ristrettezza mentale e il conformismo, ma che fu paradossalmente il luogo dei suoi capolavori."},
+  {q:"Dove scrisse Leopardi i 'Grandi Idilli' (A Silvia, Le ricordanze, ecc.)?", opts:["A Firenze","A Bologna","A Recanati, durante il ritorno forzato del 1828-30","A Napoli"], ans:2, exp:"I Grandi Idilli furono scritti durante il ritorno a Recanati tra il 1828 e il 1830: il 'borgo selvaggio' fu il luogo più creativo della sua vita."},
+  {q:"Cosa si intende per 'pessimismo cosmico'?", opts:["La tristezza per eventi storici negativi","L'infelicità come struttura della natura e del cosmo, indipendente dalla storia","La delusione per la vita moderna","La critica alla religione cattolica"], ans:1, exp:"Nel pessimismo cosmico l'infelicità non è prodotta dalla storia o dalla modernità: è insita nella struttura stessa della natura e del cosmo, valida per ogni epoca e ogni essere vivente."},
+  {q:"Cosa si intende per 'pessimismo storico' in Leopardi?", opts:["La tristezza per la decadenza dell'Italia","L'idea che gli antichi fossero felici grazie alle illusioni e che la modernità le abbia distrutte","La critica alla storia come disciplina","L'infelicità causata dagli eventi politici del suo tempo"], ans:1, exp:"Nel pessimismo storico (prima fase del pensiero leopardiano, fino al 1819 circa) la colpa dell'infelicità è della modernità: la ragione illuminista ha distrutto le illusioni che rendevano vitali gli antichi."},
+  {q:"Secondo la 'teoria del piacere', dove si trova il massimo piacere?", opts:["Nel possesso di ciò che si desidera","Nell'amicizia e nell'affetto","Nel desiderio e nell'attesa, non nel possesso","Nella conoscenza filosofica"], ans:2, exp:"L'uomo desidera un piacere infinito che nessun oggetto reale può soddisfare. Il momento più intenso è il desiderio e l'attesa: il possesso delude sempre perché è finito."},
+  {q:"Quante pagine conta approssimativamente lo Zibaldone?", opts:["1.200","2.800","4.526","6.000"], ans:2, exp:"Lo Zibaldone di pensieri conta circa 4.526 pagine manoscritte, scritte tra il 1817 e il 1832."},
+  {q:"Quando fu pubblicato lo Zibaldone?", opts:["1837, anno della morte di Leopardi","1850","1898-1900","1920"], ans:2, exp:"Lo Zibaldone fu pubblicato solo tra il 1898 e il 1900, sessant'anni dopo la morte di Leopardi, cambiando radicalmente la comprensione critica del poeta."},
+  {q:"In quale forma letteraria sono scritte le Operette morali?", opts:["Romanzi brevi","Saggi filosofici tradizionali","Dialoghi filosofici in prosa","Poesie in forma di discorso"], ans:2, exp:"Le Operette morali sono prose in forma dialogica, ispirate ai Dialoghi dei morti di Luciano di Samosata, scrittore greco del II secolo d.C."},
+  {q:"Quante Operette morali scrisse Leopardi?", opts:["12","18","24","30"], ans:2, exp:"Le Operette morali sono 24, scritte tra il 1824 e il 1832. La prima edizione è del 1827; l'edizione definitiva del 1835."},
+  {q:"Nel 'Dialogo della Natura e di un Islandese', chi incontra l'islandese?", opts:["La Morte","Il Destino","La Natura","La Fortuna"], ans:2, exp:"L'islandese, che ha trascorso la vita a fuggire il dolore, incontra la Natura in Africa. La Natura risponde alla sua domanda con indifferenza brutale, dichiarando che il mondo non è fatto per la felicità umana."},
+  {q:"Qual è il messaggio del 'Dialogo di un Venditore di almanacchi e di un Passeggere'?", opts:["Il passato è sempre migliore del futuro","L'illusione che il futuro sia migliore è necessaria per vivere","Gli almanacchi predicono correttamente il futuro","Bisogna godersi il presente"], ans:1, exp:"Il passeggere dimostra che nessuno vorrebbe rivivere il passato così com'è stato, eppure tutti sperano in un futuro migliore. Questa illusione necessaria è ciò che permette di andare avanti."},
+  {q:"Chi è 'Tristano' nel 'Dialogo di Tristano e di un amico'?", opts:["Un personaggio storico medievale","Un alter ego di Leopardi che difende il diritto alla verità amara","Un filosofo greco","Un personaggio mitologico"], ans:1, exp:"Tristano è l'alter ego di Leopardi nel dialogo. Risponde alle accuse di pessimismo difendendo il diritto di dire la verità anche se è amara, preferendola a qualsiasi consolazione falsa."},
+  {q:"Che cosa simboleggia la 'Moda' nel 'Dialogo della Moda e della Morte'?", opts:["La bellezza superficiale","Una forza distruttiva gemella della Morte, che elimina il vecchio per fare spazio al nuovo","Il progresso tecnologico","La vanità femminile"], ans:1, exp:"La Moda e la Morte sono sorelle: entrambe figlie del Tempo, entrambe impegnate a distruggere ciò che esiste. La Moda lo fa 'dolcemente', cambiando costumi, gusti e valori."},
+  {q:"Qual è la struttura metrica della 'canzone libera leopardiana'?", opts:["Strofe di 8 versi con schema rimario ABABABCC","Sonetti di 14 versi","Endecasillabi e settenari liberamente alternati in strofe di lunghezza variabile, senza schema rimario fisso","Solo endecasillabi senza rima"], ans:2, exp:"La canzone libera leopardiana alterna endecasillabi e settenari in strofe di lunghezza variabile, senza schema rimario fisso. È la rivoluzione metrica principale di Leopardi."},
+  {q:"Quale pianta è protagonista dell'ultimo grande canto di Leopardi?", opts:["L'ulivo","Il cipresso","La ginestra","Il fico d'india"], ans:2, exp:"La ginestra, pianta selvatica dal fiore giallo che cresce sul Vesuvio, simboleggia la dignità dell'uomo che conosce il proprio destino ma non si rassegna né si illude."},
+  {q:"Su quale vulcano è ambientata 'La ginestra'?", opts:["Etna","Stromboli","Vesuvio","Vulcano"], ans:2, exp:"La ginestra è ambientata alle pendici del Vesuvio, il vulcano napoletano. Leopardi viveva a Napoli negli ultimi anni della sua vita e frequentava quelle zone."},
+  {q:"Quale figura retorica domina la struttura de 'L'infinito'?", opts:["L'anafora","Il contrasto tra il limite fisico (la siepe) e l'illimitato immaginato dalla mente","La metafora marina estesa","La personificazione della natura"], ans:1, exp:"L'infinito si costruisce sul contrasto tra la siepe che limita fisicamente la vista e l'infinito che la mente immagina oltre quel limite. È la struttura fondamentale del canto."},
+  {q:"Qual è il significato del finale de 'L'infinito' — 'il naufragar m'è dolce in questo mare'?", opts:["Leopardi voleva morire","L'annullamento del sé nell'immensità è vissuto come un'esperienza dolce e desiderabile","È una critica alla navigazione moderna","Il mare è una metafora della vita quotidiana"], ans:1, exp:"Il 'naufragio' è la perdita di sé nell'infinito immaginato. Paradossalmente, questo annullamento è dolce: l'infinito attrae invece di spaventare. È uno dei finali più commentati della lirica italiana."},
+  {q:"In quale anno viene scritto 'A Silvia'?", opts:["1818, anno della morte di Teresa","1822","1828","1835"], ans:2, exp:"A Silvia viene scritto nel 1828, dieci anni dopo la morte di Teresa Fattorini (1818). La distanza temporale è parte del meccanismo poetico: il ricordo trasforma la persona reale in simbolo."},
+  {q:"Nel 'Canto notturno', chi pone le domande sul senso della vita?", opts:["Un marinaio in mezzo al mare","Un pastore asiatico errante","Un bambino che non riesce a dormire","Il poeta in prima persona"], ans:1, exp:"Un pastore nomade dell'Asia centrale (immagine tratta da un libro di viaggi) interroga la luna sul senso della propria esistenza, per estensione quello di tutta l'umanità."},
+  {q:"Qual è il tema centrale de 'Il sabato del villaggio'?", opts:["La noia della vita di campagna","La felicità sta nell'attesa, non nel compimento (il sabato è più bello della domenica)","La nostalgia per l'infanzia","La critica alla religione popolare"], ans:1, exp:"Il sabato è più bello della domenica perché la festa deve ancora arrivare. È l'attesa a essere felice. Il canto applica questa logica all'intera giovinezza: è bella perché la vita adulta non è ancora arrivata a deludere."},
+  {q:"Cosa rappresenta il 'ciclo di Aspasia'?", opts:["Una serie di canti dedicati alla città di Atene","Canti ispirati dalla delusione per l'amore non corrisposto di Fanny Targioni Tozzetti","Una fase giovanile della poesia leopardiana","I canti dedicati all'amico Pietro Giordani"], ans:1, exp:"Il ciclo di Aspasia (Il pensiero dominante, Amore e Morte, A se stesso, Aspasia, Consalvo) nasce dalla delusione per Fanny Targioni Tozzetti a Firenze. Aspasia era il nome di una famosa cortigiana ateniese, qui usato come pseudonimo poetico per Fanny."},
+  {q:"Cosa si intende per 'vago e indefinito' nella poetica leopardiana?", opts:["La mancanza di chiarezza nelle idee del poeta","Il principio per cui le parole evocative (sera, lontano, antico) sono poeticamente superiori a quelle precise","Un difetto stilistico tipico dei poeti romantici","La descrizione di paesaggi nebbiosi"], ans:1, exp:"Il 'vago e indefinito' è il principio estetico fondamentale di Leopardi: le parole che evocano senza definire con precisione producono un piacere estetico superiore, perché stimolano l'immaginazione senza deluderla."},
+  {q:"A chi appartiene ancora oggi Casa Leopardi?", opts:["Al Comune di Recanati","Allo Stato italiano","Agli eredi diretti della famiglia Leopardi","Al Centro Nazionale di Studi Leopardiani"], ans:2, exp:"Casa Leopardi è ancora di proprietà degli eredi diretti della famiglia: i discendenti del fratello Carlo Leopardi. È uno dei casi più rari in Italia di casa di un grande scrittore rimasta alla stessa famiglia."},
+  {q:"In quale anno è stato fondato il Centro Nazionale di Studi Leopardiani (CNSL)?", opts:["1898","1920","1937","1960"], ans:2, exp:"Il CNSL fu fondato nel 1937, nel centenario della morte di Leopardi, per iniziativa del critico Raffaele Mattioli e di un gruppo di intellettuali."},
+  {q:"Come si chiama la rivista scientifica pubblicata dal CNSL?", opts:["Rivista leopardiana","Quaderni leopardiani","Studi leopardiani","Archivio di Recanati"], ans:1, exp:"Il CNSL pubblica i Quaderni leopardiani, rivista scientifica internazionale dedicata agli studi leopardiani."},
+  {q:"Il Colle dell'Infinito corrisponde al:", opts:["Monte Catria","Monte Conero","Monte Tabor vicino a Recanati","Colle di Sant'Angelo"], ans:2, exp:"Il colle de L'infinito è il colle di Sant'Elía, tradizionalmente chiamato Monte Tabor, a circa un chilometro da Recanati. Oggi un sentiero pedonale porta in cima."},
+  {q:"In quale anno il paesaggio leopardiano è stato riconosciuto patrimonio UNESCO?", opts:["2010","2015","2020","2023"], ans:3, exp:"Nel 2023 il sito 'Colline di Leopardi, paesaggio culturale della poesia' è stato riconosciuto patrimonio UNESCO. Il riconoscimento include il colle dell'Infinito, il centro storico e Casa Leopardi."},
+  {q:"Dove è sepolto Leopardi oggi?", opts:["Nel cimitero di Recanati","In Santa Croce a Firenze","Al Parco Vergiliano di Napoli","In una chiesa di Pozzuoli"], ans:2, exp:"I resti di Leopardi sono al Parco Vergiliano di Napoli, in un monumento funebre vicino alla tomba di Virgilio. Fu trasferito lì nel 1939."},
+  {q:"Qual è il tema del 'Titanismo eroico', terza fase del pensiero di Leopardi?", opts:["La fuga dalla realtà attraverso l'immaginazione","La conoscenza del male come atto nobilitante; la solidarietà umana come risposta dignitosa","Il ritorno alla religione come consolazione","La ricerca della felicità attraverso il piacere sensibile"], ans:1, exp:"Nel titanismo eroico (1830-1837) Leopardi afferma che conoscere la verità sul dolore cosmico, anziché paralizzare, nobilita. La risposta è la solidarietà tra esseri umani che condividono la stessa condizione."},
+  {q:"Chi era Fanny Targioni Tozzetti?", opts:["Una poetessa fiorentina","Una donna colta e bella di Firenze, ultimo amore non corrisposto di Leopardi","La moglie dell'editore Stella","Una parente della famiglia Leopardi"], ans:1, exp:"Fanny Targioni Tozzetti era una donna colta frequentatrice dei salotti fiorentini. Leopardi se ne innamorò tra il 1830 e il 1833. Lei era interessata all'amico comune Antonio Ranieri. La delusione ispirò il ciclo di Aspasia."},
+  {q:"Quale opera giovanile Leopardi scrisse a 15 anni?", opts:["Le prime Operette morali","La Storia dell'astronomia","L'infinito","Il Discorso sopra lo stato presente dei costumi degli italiani"], ans:1, exp:"La Storia dell'astronomia (1813) è una delle prime opere giovanili di Leopardi, scritta a 15 anni. Testimonia la precocità intellettuale straordinaria del poeta."},
+  {q:"Perché Leopardi è considerato classicista nella forma ma modernissimo nei contenuti?", opts:["Perché scriveva in greco antico","Perché usava forme metriche tradizionali ma trattava temi come il nichilismo cosmico e la critica al progresso","Perché era amico di poeti classici","Perché rifiutava qualsiasi innovazione letteraria"], ans:1, exp:"Leopardi usa la forma elaborata della tradizione classica (metrica curata, riferimenti mitologici, lessico elevato) per esprimere contenuti radicalmente moderni: il pessimismo cosmico, la critica alle illusioni, la fine di Dio."},
+  {q:"Qual è la prima grande delusione geografica di Leopardi fuori da Recanati?", opts:["Napoli","Bologna","Roma, definita 'un gran che di niente'","Firenze"], ans:2, exp:"Roma (1822-23), la prima uscita da Recanati, delude profondamente Leopardi. La chiama 'un gran che di niente': la città storica lo affascina ma la società romana lo ignora e lo annoia."},
+  {q:"Qual è il ruolo della 'siepe' ne 'L'infinito'?", opts:["Rappresenta i confini dello Stato Pontificio","Impedisce fisicamente la vista, stimolando così l'immaginazione dell'infinito oltre di essa","È un simbolo della morte","Indica il confine tra il giardino e la campagna aperta"], ans:1, exp:"La siepe è l'elemento fisico che limita la vista. Paradossalmente, questo limite stimola l'immaginazione: non potendo vedere l'orizzonte, la mente 'si finge' spazi infiniti al di là. È la metafora della poetica del vago e indefinito."},
+  {q:"Quali lingue imparò Leopardi durante gli anni di studio autodidatta?", opts:["Solo greco e latino","Latino, greco, ebraico, arabo e siriaco","Francese, tedesco e inglese","Solo latino e greco moderno"], ans:1, exp:"Oltre a un perfetto latino e greco, Leopardi imparò l'ebraico partendo dai testi biblici, e si cimentò con l'arabo e il siriaco. Leggeva anche il francese e il tedesco per gli studi filologici."},
+  {q:"Quale grande filosofo tedesco presenta convergenze sorprendenti con Leopardi, pur non avendolo mai letto?", opts:["Immanuel Kant","Georg Hegel","Friedrich Nietzsche","Arthur Schopenhauer"], ans:2, exp:"Nietzsche e Leopardi non si conobbero, ma convergono su temi fondamentali: la morte di Dio, l'illusione come necessità vitale, la critica alla morale come negazione della vita. Sono parallelismi che gli studiosi analizzano ancora oggi."},
+  {q:"Che cosa rappresenta la 'ginestra' nella poesia omonima?", opts:["La fragilità della vita umana","La dignità di chi conosce il proprio destino senza rassegnarsi né illudersi","La bellezza della natura campana","La speranza nel progresso scientifico"], ans:1, exp:"La ginestra cresce sul Vesuvio che distrugge tutto. È il simbolo dell'uomo che conosce la propria fragilità ma resiste con dignità, senza cercare consolazioni false e senza disperare."},
+  {q:"Quale attività svolgeva Teresa Fattorini che Leopardi osservava dalla finestra?", opts:["Cucinava nel cortile","Cuciva abiti per la famiglia","Tesseva e cantava","Leggeva libri nel giardino"], ans:2, exp:"Teresa Fattorini tesseva al telaio e cantava. Leopardi la osservava dalla finestra del suo studiolo. Queste immagini — il telaio, il canto — compaiono trasfigurate nel canto A Silvia."}
+];
+
+/* ========= LOGIN ========= */
+let currentUser = null;
+let quizQuestions = [];
+let currentQIndex = 0;
+let answers = []; // {answered: bool, correct: bool, selected: number|null}
+let timerInterval = null;
+let timeLeft = 30;
+
+function doLogin() {
+  let ok = true;
+  const nome = document.getElementById('f-nome').value.trim();
+  const cognome = document.getElementById('f-cognome').value.trim();
+  const classe = document.getElementById('f-classe').value.trim();
+  const sezione = document.getElementById('f-sezione').value.trim();
+  const email = document.getElementById('f-email').value.trim().toLowerCase();
+
+  const showErr = (id, show) => { document.getElementById(id).style.display = show ? 'block' : 'none'; };
+
+  showErr('err-nome', !nome); if (!nome) ok = false;
+  showErr('err-cognome', !cognome); if (!cognome) ok = false;
+  showErr('err-classe', !classe); if (!classe) ok = false;
+  showErr('err-sezione', !sezione); if (!sezione) ok = false;
+
+  const emailOk = email && email.endsWith('.edu.it') && /^[^\s@]+@[^\s@]+\.edu\.it$/.test(email);
+  showErr('err-email', !emailOk);
+  if (!emailOk) ok = false;
+
+  if (!ok) return;
+
+  // Check duplicate
+  const done = JSON.parse(localStorage.getItem('leopardi_done') || '[]');
+  if (done.includes(email)) {
+    document.getElementById('loginSection').style.display = 'none';
+    document.getElementById('alreadyDoneSection').style.display = 'block';
+    return;
+  }
+
+  currentUser = { nome, cognome, classe, sezione, email };
+  startQuiz();
+}
+
+/* ========= QUIZ ENGINE ========= */
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function startQuiz() {
+  quizQuestions = shuffle(POOL).slice(0, 20);
+  answers = quizQuestions.map(() => ({ answered: false, correct: false, selected: null, skipped: false }));
+  currentQIndex = 0;
+  document.getElementById('loginSection').style.display = 'none';
+  document.getElementById('quizSection').style.display = 'block';
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = quizQuestions[currentQIndex];
+  const total = 20;
+  document.getElementById('qCounter').textContent = `Domanda ${currentQIndex + 1} di ${total}`;
+  document.getElementById('progressFill').style.width = ((currentQIndex / total) * 100) + '%';
+
+  const container = document.getElementById('qCardContainer');
+  container.innerHTML = `
+    <div class="q-card">
+      <p class="q-num">Domanda ${currentQIndex + 1} di 20</p>
+      <p class="q-text">${q.q}</p>
+      <div class="q-opts">
+        ${q.opts.map((o, i) => `<button class="q-opt" id="opt_${i}" onclick="selectAnswer(${i})">${String.fromCharCode(65+i)}. ${o}</button>`).join('')}
+      </div>
+      <button class="q-skip" id="skipBtn" onclick="skipQuestion()">Salta questa domanda</button>
+    </div>`;
+
+  startTimer();
+}
+
+function startTimer() {
+  clearInterval(timerInterval);
+  timeLeft = 30;
+  updateTimerDisplay();
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    updateTimerDisplay();
+    if (timeLeft <= 0) {
+      clearInterval(timerInterval);
+      autoSkip();
+    }
+  }, 1000);
+}
+
+function updateTimerDisplay() {
+  const el = document.getElementById('timerDisplay');
+  if (!el) return;
+  el.textContent = timeLeft;
+  if (timeLeft <= 10) el.classList.add('urgent');
+  else el.classList.remove('urgent');
+}
+
+function selectAnswer(idx) {
+  clearInterval(timerInterval);
+  const q = quizQuestions[currentQIndex];
+  answers[currentQIndex].answered = true;
+  answers[currentQIndex].selected = idx;
+  answers[currentQIndex].correct = (idx === q.ans);
+
+  // Disable all options
+  document.querySelectorAll('.q-opt').forEach(b => b.classList.add('disabled'));
+  document.getElementById('skipBtn').disabled = true;
+  document.getElementById(`opt_${idx}`).classList.add(idx === q.ans ? 'correct' : 'wrong');
+  if (idx !== q.ans) document.getElementById(`opt_${q.ans}`).classList.add('correct');
+
+  setTimeout(() => nextQuestion(), 1200);
+}
+
+function skipQuestion() {
+  clearInterval(timerInterval);
+  answers[currentQIndex].skipped = true;
+  nextQuestion();
+}
+
+function autoSkip() {
+  answers[currentQIndex].skipped = true;
+  nextQuestion();
+}
+
+function nextQuestion() {
+  currentQIndex++;
+  if (currentQIndex >= 20) {
+    showResults();
+  } else {
+    renderQuestion();
+  }
+}
+
+/* ========= RESULTS ========= */
+function showResults() {
+  document.getElementById('quizSection').style.display = 'none';
+  document.getElementById('resultsSection').style.display = 'block';
+
+  // Mark email as done
+  const done = JSON.parse(localStorage.getItem('leopardi_done') || '[]');
+  done.push(currentUser.email);
+  localStorage.setItem('leopardi_done', JSON.stringify(done));
+
+  const correct = answers.filter(a => a.correct).length;
+  const wrong = answers.filter(a => a.answered && !a.correct).length;
+  const skipped = answers.filter(a => a.skipped).length;
+  const voto = Math.round((correct / 20) * 10 * 10) / 10;
+
+  document.getElementById('rScoreNum').textContent = `${correct}/20`;
+  document.getElementById('rScoreLabel').textContent = `Risposte corrette: ${correct} | Errate: ${wrong} | Saltate: ${skipped}`;
+  document.getElementById('rVoto').textContent = `Voto: ${voto}/10`;
+
+  const grade = voto >= 9 ? 'Eccellente!' : voto >= 7 ? 'Buono.' : voto >= 6 ? 'Sufficiente.' : 'Insufficiente. Ripassate la lezione.';
+  document.getElementById('rMeta').textContent = grade;
+
+  let detail = '';
+  quizQuestions.forEach((q, i) => {
+    const a = answers[i];
+    let status, statusClass;
+    if (a.correct) { status = '✓ Corretta'; statusClass = 'ok'; }
+    else if (a.skipped) { status = '— Saltata'; statusClass = 'skip'; }
+    else { status = '✗ Errata'; statusClass = 'ko'; }
+
+    let extraInfo = '';
+    if (!a.correct) {
+      if (a.skipped) {
+        extraInfo = `<p class="result-exp">La risposta corretta era: <strong>${q.opts[q.ans]}</strong>. ${q.exp}</p>`;
+      } else {
+        const selectedLabel = a.selected !== null ? q.opts[a.selected] : '—';
+        extraInfo = `<p class="result-exp">Hai risposto: <em>${selectedLabel}</em>. Risposta corretta: <strong>${q.opts[q.ans]}</strong>. ${q.exp}</p>`;
+      }
+    }
+
+    detail += `<div class="result-item">
+      <p class="result-status ${statusClass}">${status}</p>
+      <p class="result-item-q">${i+1}. ${q.q}</p>
+      ${extraInfo}
+    </div>`;
+  });
+  document.getElementById('rDetail').innerHTML = detail;
+}
+
+/* ========= PDF ========= */
+function downloadPDF() {
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ unit: 'mm', format: 'a4' });
+
+  const correct = answers.filter(a => a.correct).length;
+  const wrong = answers.filter(a => a.answered && !a.correct).length;
+  const skipped = answers.filter(a => a.skipped).length;
+  const voto = Math.round((correct / 20) * 10 * 10) / 10;
+  const grade = voto >= 9 ? 'Eccellente' : voto >= 7 ? 'Buono' : voto >= 6 ? 'Sufficiente' : 'Insufficiente';
+  const now = new Date();
+  const dateStr = now.toLocaleDateString('it-IT') + ' ' + now.toLocaleTimeString('it-IT', {hour:'2-digit',minute:'2-digit'});
+
+  // Header
+  doc.setFillColor(44, 24, 16);
+  doc.rect(0, 0, 210, 40, 'F');
+  doc.setTextColor(240, 228, 196);
+  doc.setFontSize(18);
+  doc.setFont('times', 'bold');
+  doc.text('Verifica — Giacomo Leopardi', 15, 18);
+  doc.setFontSize(10);
+  doc.setFont('times', 'normal');
+  doc.text('Lezione interattiva · Anno scolastico in corso', 15, 27);
+  doc.text(dateStr, 15, 34);
+
+  // Student info
+  doc.setTextColor(26, 18, 8);
+  doc.setFontSize(11);
+  doc.setFont('times', 'bold');
+  doc.text('Dati dello studente', 15, 52);
+  doc.setFont('times', 'normal');
+  doc.setFontSize(10);
+  doc.text(`Nome e Cognome: ${currentUser.nome} ${currentUser.cognome}`, 15, 60);
+  doc.text(`Classe: ${currentUser.classe}  |  Sezione/Indirizzo: ${currentUser.sezione}`, 15, 67);
+  doc.text(`Email: ${currentUser.email}`, 15, 74);
+
+  // Score box
+  doc.setFillColor(250, 246, 238);
+  doc.setDrawColor(201, 168, 76);
+  doc.rect(15, 82, 180, 28, 'FD');
+  doc.setFontSize(20);
+  doc.setFont('times', 'bold');
+  doc.setTextColor(122, 59, 30);
+  doc.text(`${correct}/20`, 105, 93, { align: 'center' });
+  doc.setFontSize(11);
+  doc.setTextColor(26, 18, 8);
+  doc.text(`Voto: ${voto}/10  —  ${grade}`, 105, 101, { align: 'center' });
+  doc.setFontSize(9);
+  doc.text(`Corrette: ${correct}  |  Errate: ${wrong}  |  Saltate: ${skipped}`, 105, 107, { align: 'center' });
+
+  // Detail
+  let y = 120;
+  doc.setFontSize(11);
+  doc.setFont('times', 'bold');
+  doc.setTextColor(122, 59, 30);
+  doc.text('Dettaglio domande', 15, y);
+  y += 8;
+
+  quizQuestions.forEach((q, i) => {
+    const a = answers[i];
+    let status = a.correct ? '✓' : a.skipped ? '—' : '✗';
+    let color = a.correct ? [74, 103, 65] : a.skipped ? [100, 100, 100] : [192, 82, 42];
+
+    // Check page break
+    if (y > 265) { doc.addPage(); y = 20; }
+
+    doc.setFont('times', 'bold');
+    doc.setFontSize(9);
+    doc.setTextColor(...color);
+    doc.text(`${status} ${i+1}. ${q.q}`, 15, y, { maxWidth: 180 });
+
+    const qLines = doc.splitTextToSize(`${status} ${i+1}. ${q.q}`, 180);
+    y += qLines.length * 5;
+
+    if (!a.correct) {
+      doc.setFont('times', 'italic');
+      doc.setFontSize(8.5);
+      doc.setTextColor(90, 64, 32);
+      const expText = a.skipped
+        ? `Saltata. Risposta corretta: ${q.opts[q.ans]}. ${q.exp}`
+        : `Tua risposta: ${a.selected !== null ? q.opts[a.selected] : '—'}. Corretta: ${q.opts[q.ans]}. ${q.exp}`;
+      const expLines = doc.splitTextToSize(expText, 175);
+      if (y + expLines.length * 4.5 > 275) { doc.addPage(); y = 20; }
+      doc.text(expLines, 18, y);
+      y += expLines.length * 4.5;
+    }
+    y += 3;
+  });
+
+  // Footer on all pages
+  const totalPages = doc.internal.getNumberOfPages();
+  for (let p = 1; p <= totalPages; p++) {
+    doc.setPage(p);
+    doc.setFontSize(7);
+    doc.setTextColor(150, 150, 150);
+    doc.text(`Lezione su Giacomo Leopardi — Verifica — Pagina ${p} di ${totalPages}`, 105, 290, { align: 'center' });
+  }
+
+  doc.save(`Leopardi_Verifica_${currentUser.cognome}_${currentUser.nome}.pdf`);
+}
+</script>
+</body>
+</html>
